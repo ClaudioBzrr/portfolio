@@ -117,7 +117,7 @@
         "about": { "@id": "https://claudiobzrr.github.io/portfolio/#pessoa" },
         "mainEntity": { "@id": "https://claudiobzrr.github.io/portfolio/#pessoa" },
         "datePublished": "2024-01-15",
-        "dateModified": "2026-09-10",
+        "dateModified": "2026-12-23",
         "speakable": {
           "@type": "SpeakableSpecification",
           "cssSelector": ["h1", ".lede", "#resumo-ia li"]
@@ -134,6 +134,21 @@
           { "@type": "ListItem", "position": 4, "url": "https://github.com/ClaudioBzrr/simple-csv-to-xlsx-converter", "name": "CSV para XLSX Converter", "description": "Converte CSV em XLSX com um comando." },
           { "@type": "ListItem", "position": 5, "url": "https://github.com/ClaudioBzrr/gerador-txt-import-serasa", "name": "Gerador TXT Serasa", "description": "Gera TXT no layout exigido para importação no Serasa." },
           { "@type": "ListItem", "position": 6, "url": "https://github.com/ClaudioBzrr/open-run", "name": "Open Run", "description": "App Android local-first para registrar caminhadas e corridas, sem conta nem nuvem." }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://claudiobzrr.github.io/portfolio/#certificados-lista",
+        "name": "Certificados de Claudio Bezerra",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "url": "https://claudiobzrr.github.io/portfolio/assets/certificates/hacklab-glina-2026-semifinalista.pdf", "name": "Hacklab Glina 2026 — Semifinalista", "description": "Certificado de semifinalista do Hacklab Glina 2026 com a equipe Minudência." },
+          { "@type": "ListItem", "position": 2, "url": "https://claudiobzrr.github.io/portfolio/assets/certificates/nasa-space-apps-challenge-2026.pdf", "name": "NASA Space Apps Challenge 2026", "description": "Certificado Galactic Problem Solver pela participação no desafio de 2026 com o projeto Carcará Orbit." },
+          { "@type": "ListItem", "position": 3, "url": "https://claudiobzrr.github.io/portfolio/assets/certificates/codace-ctf-2026.pdf", "name": "CODA.CE — Capture The Flag 1ª Edição", "description": "Certificado de participação no CTF da LASEC + CODA.CE em 19 de setembro de 2026." },
+          { "@type": "ListItem", "position": 4, "url": "https://claudiobzrr.github.io/portfolio/assets/certificates/nlw-agents-2025.pdf", "name": "NLW Agents 2025 — Rocketseat", "description": "Certificado de participação no NLW Agents — Avançado da Rocketseat." },
+          { "@type": "ListItem", "position": 5, "url": "https://claudiobzrr.github.io/portfolio/assets/certificates/frontend-day-2023.pdf", "name": "Frontend Day 2023", "description": "Certificado de participação no Frontend Day 2023 da comunidade Front End CE." },
+          { "@type": "ListItem", "position": 6, "url": "https://claudiobzrr.github.io/portfolio/assets/certificates/typescript-speedrun-2023.pdf", "name": "Workshop TypeScript SpeedRun 2023", "description": "Certificado do workshop de TypeScript ministrado por Abraão Alves." },
+          { "@type": "ListItem", "position": 7, "url": "https://claudiobzrr.github.io/portfolio/assets/certificates/hacker-investigador-2022.pdf", "name": "Mini-treinamento Hacker Investigador 2022", "description": "Certificado de fundamentos de investigação digital e OSINT." },
+          { "@type": "ListItem", "position": 8, "url": "https://claudiobzrr.github.io/portfolio/assets/certificates/semana-omnistack-11-2020.pdf", "name": "Semana OmniStack 11 — Rocketseat", "description": "Certificado da Semana OmniStack 11 com Node.js, ReactJS e React Native." }
         ]
       },
       {
@@ -236,7 +251,7 @@
       box-shadow: 0 8px 24px rgba(16,185,129,.35);
     }
     .brand small { display: block; font-family: "Inter", sans-serif; font-weight: 500; font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
-    .links { display: flex; gap: 26px; align-items: center; }
+    .links { display: flex; gap: 18px; align-items: center; }
     .links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 14.5px; transition: color .2s; }
     .links a:hover { color: #fff; }
     .nav-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -290,6 +305,8 @@
     .mobile-menu.open .mobile-nav a:nth-child(3) { animation-delay: .11s; }
     .mobile-menu.open .mobile-nav a:nth-child(4) { animation-delay: .15s; }
     .mobile-menu.open .mobile-nav a:nth-child(5) { animation-delay: .19s; }
+    .mobile-menu.open .mobile-nav a:nth-child(6) { animation-delay: .23s; }
+    .mobile-menu.open .mobile-nav a:nth-child(7) { animation-delay: .27s; }
     @keyframes menuDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
     @keyframes menuItem { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
     .links a { position: relative; }
@@ -368,6 +385,27 @@
     .card-foot { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
     .card-foot a { flex: 1 1 140px; text-align: center; }
 
+    .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .cert-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column; min-width: 0;
+      transition: transform .22s, border-color .22s, box-shadow .22s;
+    }
+    .cert-card:hover { transform: translateY(-5px); border-color: rgba(16,185,129,.5); box-shadow: 0 18px 44px rgba(0,0,0,.4); }
+    .cert-thumb { display: block; background: #fff; border-bottom: 1px solid var(--border); overflow: hidden; aspect-ratio: 840 / 594; }
+    .cert-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .35s ease; }
+    .cert-card:hover .cert-thumb img { transform: scale(1.025); }
+    .cert-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; flex: 1; min-width: 0; }
+    .cert-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .cert-top h3 { margin: 0; font-family: "Sora", sans-serif; font-size: 16.5px; line-height: 1.3; }
+    .cert-year { flex: none; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: var(--accent-2); background: var(--accent-soft); border: 1px solid rgba(16,185,129,.3); border-radius: 999px; padding: 4px 9px; }
+    .cert-org { margin: 5px 0 0; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+    .cert-desc { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .cert-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .cert-foot { display: flex; gap: 9px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+    .cert-foot .btn { flex: 1 1 130px; }
+
     .about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px; }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(20px, 3vw, 26px); min-width: 0; }
     .panel h3 { margin: 0 0 12px; font-family: "Sora", sans-serif; }
@@ -417,10 +455,12 @@
       .stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 960px) {
-      .hero-grid, .about-grid, .contact { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 1040px) {
       .links, .nav-cta .btn { display: none; }
       .hamburger { display: inline-flex; align-items: center; justify-content: center; }
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .contact { grid-template-columns: minmax(0, 1fr); }
       .stats { max-width: none; }
       /* Tablet/phone: contact rows always stay single-column, icon left + text right on one row */
       .contact { align-items: start; }
@@ -429,7 +469,7 @@
     }
     @media (max-width: 720px) {
       .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .projects { grid-template-columns: minmax(0, 1fr); }
+      .projects, .certs { grid-template-columns: minmax(0, 1fr); }
       .hero-actions .btn { flex: 1 1 160px; }
       .contact-actions .btn { flex: 1 1 200px; }
       .foot { flex-direction: column; align-items: flex-start; }
@@ -493,6 +533,7 @@
         <a href="#sobre" data-i18n="nav_about">Sobre</a>
         <a href="#stack" data-i18n="nav_stack">Tecnologias</a>
         <a href="#projetos" data-i18n="nav_projects">Projetos</a>
+        <a href="#certificados" data-i18n="nav_certs">Certificados</a>
         <a href="#trajetoria" data-i18n="nav_path">Trajetória</a>
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
         <a href="#contato" data-i18n="nav_contact">Contato</a>
@@ -511,6 +552,7 @@
         <a href="#sobre" data-i18n="nav_about">Sobre</a>
         <a href="#stack" data-i18n="nav_stack">Tecnologias</a>
         <a href="#projetos" data-i18n="nav_projects">Projetos</a>
+        <a href="#certificados" data-i18n="nav_certs">Certificados</a>
         <a href="#trajetoria" data-i18n="nav_path">Trajetória</a>
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
         <a href="#contato" data-i18n="nav_contact">Contato</a>
@@ -632,6 +674,179 @@
       </div>
     </section>
 
+    <!-- CERTIFICATES -->
+    <section class="block wrap" id="certificados" aria-labelledby="certs-title">
+      <p class="kicker reveal" data-i18n="certs_kicker">Credenciais</p>
+      <h2 class="title reveal" id="certs-title" data-i18n="certs_title">Certificados e conquistas</h2>
+      <p class="sub reveal" data-i18n="certs_sub">Hackathons, workshops e formações que fazem parte da minha trajetória. Clique em qualquer cartão para abrir o certificado original em PDF.</p>
+      <div class="certs">
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="assets/certificates/hacklab-glina-2026-semifinalista.pdf" target="_blank" rel="noopener" aria-label="PDF · Hacklab Glina 2026 — Semifinalista">
+            <img src="assets/certificates/previews/hacklab-glina-2026-semifinalista.webp" alt="Certificado de semifinalista do Hacklab Glina 2026" width="840" height="595" loading="lazy" decoding="async" />
+          </a>
+          <div class="cert-body">
+            <div class="cert-top">
+              <div>
+                <h3 data-i18n="cert_hacklab_t">Hacklab Glina 2026 — Semifinalista</h3>
+                <p class="cert-org">Glina · São Paulo</p>
+              </div>
+              <span class="cert-year">2026</span>
+            </div>
+            <p class="cert-desc" data-i18n="cert_hacklab_d">Semifinalista do Hacklab Glina 2026 com a equipe Minudência, reconhecido pela criatividade e dedicação para tornar finanças internacionais mais claras, acessíveis e seguras.</p>
+            <div class="cert-tags"><span class="mini">Hackathon</span><span class="mini">Fintech</span><span class="mini">Minudência</span></div>
+            <div class="cert-foot">
+              <a class="btn btn-primary btn-sm" href="assets/certificates/hacklab-glina-2026-semifinalista.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/minudencia" target="_blank" rel="noopener" data-i18n="cert_project">Ver projeto ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://minudencia.emvoltadafogueira.xyz" target="_blank" rel="noopener" data-i18n="cert_demo">Ver demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="assets/certificates/nasa-space-apps-challenge-2026.pdf" target="_blank" rel="noopener" aria-label="PDF · NASA Space Apps Challenge 2026">
+            <img src="assets/certificates/previews/nasa-space-apps-challenge-2026.webp" alt="Certificado Galactic Problem Solver da NASA Space Apps Challenge 2026" width="840" height="594" loading="lazy" decoding="async" />
+          </a>
+          <div class="cert-body">
+            <div class="cert-top">
+              <div>
+                <h3 data-i18n="cert_nasa_t">NASA Space Apps Challenge 2026</h3>
+                <p class="cert-org">NASA · Galactic Problem Solver</p>
+              </div>
+              <span class="cert-year">2026</span>
+            </div>
+            <p class="cert-desc" data-i18n="cert_nasa_d">Certificado Galactic Problem Solver pela participação de destaque no desafio de 14 e 15 de novembro de 2026, com o projeto Carcará Orbit, painel e API de monitoramento de focos de calor.</p>
+            <div class="cert-tags"><span class="mini">Hackathon</span><span class="mini">NASA</span><span class="mini">Earth data</span></div>
+            <div class="cert-foot">
+              <a class="btn btn-primary btn-sm" href="assets/certificates/nasa-space-apps-challenge-2026.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/carcara-orbit-fortaleza/carcara-orbit" target="_blank" rel="noopener" data-i18n="cert_project">Ver projeto ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="assets/certificates/codace-ctf-2026.pdf" target="_blank" rel="noopener" aria-label="PDF · CODA.CE — Capture The Flag 1ª Edição">
+            <img src="assets/certificates/previews/codace-ctf-2026.webp" alt="Certificado de participação no CTF CODA.CE 2026" width="840" height="594" loading="lazy" decoding="async" />
+          </a>
+          <div class="cert-body">
+            <div class="cert-top">
+              <div>
+                <h3 data-i18n="cert_codace_t">CODA.CE — Capture The Flag 1ª Edição</h3>
+                <p class="cert-org">LASEC + CODA.CE · UniAteneu Messejana</p>
+              </div>
+              <span class="cert-year">2026</span>
+            </div>
+            <p class="cert-desc" data-i18n="cert_codace_d">Participação na primeira edição do CTF promovido pela LASEC e CODA.CE, com 8 horas de carga horária.</p>
+            <div class="cert-tags"><span class="mini">CTF</span><span class="mini">Security</span><span class="mini">8h</span></div>
+            <div class="cert-foot">
+              <a class="btn btn-primary btn-sm" href="assets/certificates/codace-ctf-2026.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="assets/certificates/nlw-agents-2025.pdf" target="_blank" rel="noopener" aria-label="PDF · NLW Agents 2025 — Rocketseat">
+            <img src="assets/certificates/previews/nlw-agents-2025.webp" alt="Certificado do NLW Agents 2025 da Rocketseat" width="840" height="594" loading="lazy" decoding="async" />
+          </a>
+          <div class="cert-body">
+            <div class="cert-top">
+              <div>
+                <h3 data-i18n="cert_nlw_t">NLW Agents 2025 — Rocketseat</h3>
+                <p class="cert-org">Rocketseat · Avançado</p>
+              </div>
+              <span class="cert-year">2025</span>
+            </div>
+            <p class="cert-desc" data-i18n="cert_nlw_d">Participação no NLW Agents — Avançado (07–12/07/2025), construindo uma aplicação full-stack com Node.js, Fastify, Docker, PostgreSQL com Drizzle ORM, React, Vite, Tailwind CSS e IA com Gemini.</p>
+            <div class="cert-tags"><span class="mini">Rocketseat</span><span class="mini">Fullstack</span><span class="mini">AI</span><span class="mini">5h</span></div>
+            <div class="cert-foot">
+              <a class="btn btn-primary btn-sm" href="assets/certificates/nlw-agents-2025.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/nlw-agents" target="_blank" rel="noopener" data-i18n="cert_project">Ver projeto ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="assets/certificates/frontend-day-2023.pdf" target="_blank" rel="noopener" aria-label="PDF · Frontend Day 2023">
+            <img src="assets/certificates/previews/frontend-day-2023.webp" alt="Certificado do Frontend Day 2023" width="840" height="594" loading="lazy" decoding="async" />
+          </a>
+          <div class="cert-body">
+            <div class="cert-top">
+              <div>
+                <h3 data-i18n="cert_frontendday_t">Frontend Day 2023</h3>
+                <p class="cert-org">Front End CE · Fortaleza/CE</p>
+              </div>
+              <span class="cert-year">2023</span>
+            </div>
+            <p class="cert-desc" data-i18n="cert_frontendday_d">Participação no Frontend Day 2023, evento da comunidade Front End CE com 8 horas de conteúdo sobre desenvolvimento front-end.</p>
+            <div class="cert-tags"><span class="mini">Frontend</span><span class="mini">Event</span><span class="mini">8h</span></div>
+            <div class="cert-foot">
+              <a class="btn btn-primary btn-sm" href="assets/certificates/frontend-day-2023.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="assets/certificates/typescript-speedrun-2023.pdf" target="_blank" rel="noopener" aria-label="PDF · Workshop TypeScript SpeedRun 2023">
+            <img src="assets/certificates/previews/typescript-speedrun-2023.webp" alt="Certificado do workshop TypeScript SpeedRun 2023" width="840" height="595" loading="lazy" decoding="async" />
+          </a>
+          <div class="cert-body">
+            <div class="cert-top">
+              <div>
+                <h3 data-i18n="cert_speedrun_t">Workshop TypeScript SpeedRun 2023</h3>
+                <p class="cert-org">Front End CE · Fortaleza/CE</p>
+              </div>
+              <span class="cert-year">2023</span>
+            </div>
+            <p class="cert-desc" data-i18n="cert_speedrun_d">Workshop “TypeScript SpeedRun: aprendendo TypeScript com desafios do mundo real”, ministrado por Abraão Alves, com 4 horas de carga horária.</p>
+            <div class="cert-tags"><span class="mini">Workshop</span><span class="mini">TypeScript</span><span class="mini">4h</span></div>
+            <div class="cert-foot">
+              <a class="btn btn-primary btn-sm" href="assets/certificates/typescript-speedrun-2023.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="assets/certificates/hacker-investigador-2022.pdf" target="_blank" rel="noopener" aria-label="PDF · Mini-treinamento Hacker Investigador 2022">
+            <img src="assets/certificates/previews/hacker-investigador-2022.webp" alt="Certificado do mini-treinamento Hacker Investigador 2022" width="840" height="594" loading="lazy" decoding="async" />
+          </a>
+          <div class="cert-body">
+            <div class="cert-top">
+              <div>
+                <h3 data-i18n="cert_hacker_t">Mini-treinamento Hacker Investigador 2022</h3>
+                <p class="cert-org">Venatore</p>
+              </div>
+              <span class="cert-year">2022</span>
+            </div>
+            <p class="cert-desc" data-i18n="cert_hacker_d">Treinamento intensivo com fundamentos de investigação digital e OSINT, com 4 horas de carga horária.</p>
+            <div class="cert-tags"><span class="mini">OSINT</span><span class="mini">Security</span><span class="mini">4h</span></div>
+            <div class="cert-foot">
+              <a class="btn btn-primary btn-sm" href="assets/certificates/hacker-investigador-2022.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cert-card reveal">
+          <a class="cert-thumb" href="assets/certificates/semana-omnistack-11-2020.pdf" target="_blank" rel="noopener" aria-label="PDF · Semana OmniStack 11 — Rocketseat">
+            <img src="assets/certificates/previews/semana-omnistack-11-2020.webp" alt="Certificado da Semana OmniStack 11 da Rocketseat" width="840" height="595" loading="lazy" decoding="async" />
+          </a>
+          <div class="cert-body">
+            <div class="cert-top">
+              <div>
+                <h3 data-i18n="cert_omni_t">Semana OmniStack 11 — Rocketseat</h3>
+                <p class="cert-org">Rocketseat</p>
+              </div>
+              <span class="cert-year">2020</span>
+            </div>
+            <p class="cert-desc" data-i18n="cert_omni_d">Conclusão da Semana OmniStack 11 em 29/03/2020, com 10 horas de carga horária em Node.js, ReactJS e React Native e desenvolvimento do projeto Be The Hero.</p>
+            <div class="cert-tags"><span class="mini">Rocketseat</span><span class="mini">Node.js</span><span class="mini">React</span><span class="mini">10h</span></div>
+            <div class="cert-foot">
+              <a class="btn btn-primary btn-sm" href="assets/certificates/semana-omnistack-11-2020.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/semanaomnistack11-be-the-hero" target="_blank" rel="noopener" data-i18n="cert_project">Ver projeto ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ABOUT + PATH -->
     <section class="block wrap" id="sobre">
       <p class="kicker reveal" data-i18n="about_kicker">Sobre mim</p>
@@ -725,7 +940,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© <span id="year"></span> Claudio Bezerra · <span data-i18n="foot_made">Feito com foco em performance e simplicidade.</span> <span data-i18n="foot_updated">Atualizado em</span> <time datetime="2026-09-10">10/09/2026</time>.</span>
+      <span>© <span id="year"></span> Claudio Bezerra · <span data-i18n="foot_made">Feito com foco em performance e simplicidade.</span> <span data-i18n="foot_updated">Atualizado em</span> <time datetime="2026-12-23">23/12/2026</time>.</span>
       <span><a href="#top" style="text-decoration:none" data-i18n="foot_top">Voltar ao topo ↑</a></span>
     </div>
   </footer>
@@ -735,7 +950,7 @@
       "pt-BR": {
         skip: "Pular para o conteúdo",
         brand_sub: "Desenvolvedor Fullstack",
-        nav_about: "Sobre", nav_stack: "Tecnologias", nav_projects: "Projetos", nav_path: "Trajetória", nav_faq: "FAQ", nav_contact: "Contato",
+        nav_about: "Sobre", nav_stack: "Tecnologias", nav_projects: "Projetos", nav_certs: "Certificados", nav_path: "Trajetória", nav_faq: "FAQ", nav_contact: "Contato",
         ai_title: "Resumo em 30 segundos:",
         ai_1: "<strong>Quem:</strong> Claudio Bezerra, desenvolvedor fullstack no Brasil, programando desde 2020.",
         ai_2: "<strong>Stack:</strong> React, TypeScript, Node.js, Express, PostgreSQL com Prisma ORM, Docker e Git.",
@@ -787,6 +1002,28 @@
         p_openrun: "Registre caminhadas e corridas com privacidade total: um app Android local-first, sem conta e sem nuvem. GPS em tempo real, histórico, splits por quilômetro e exportação em GPX, FIT, PDF e Excel.",
         card_code: "Ver código ↗",
         projects_more: "Explorar todos os repositórios no GitHub ↗",
+        certs_kicker: "Credenciais",
+        certs_title: "Certificados e conquistas",
+        certs_sub: "Hackathons, workshops e formações que fazem parte da minha trajetória. Clique em qualquer cartão para abrir o certificado original em PDF.",
+        cert_view: "Ver certificado (PDF) ↗",
+        cert_project: "Ver projeto ↗",
+        cert_demo: "Ver demo ↗",
+        cert_hacklab_t: "Hacklab Glina 2026 — Semifinalista",
+        cert_hacklab_d: "Semifinalista do Hacklab Glina 2026 com a equipe Minudência, reconhecido pela criatividade e dedicação para tornar finanças internacionais mais claras, acessíveis e seguras.",
+        cert_nasa_t: "NASA Space Apps Challenge 2026",
+        cert_nasa_d: "Certificado Galactic Problem Solver pela participação de destaque no desafio de 14 e 15 de novembro de 2026, com o projeto Carcará Orbit, painel e API de monitoramento de focos de calor.",
+        cert_codace_t: "CODA.CE — Capture The Flag 1ª Edição",
+        cert_codace_d: "Participação na primeira edição do CTF promovido pela LASEC e CODA.CE, com 8 horas de carga horária.",
+        cert_nlw_t: "NLW Agents 2025 — Rocketseat",
+        cert_nlw_d: "Participação no NLW Agents — Avançado (07–12/07/2025), construindo uma aplicação full-stack com Node.js, Fastify, Docker, PostgreSQL com Drizzle ORM, React, Vite, Tailwind CSS e IA com Gemini.",
+        cert_frontendday_t: "Frontend Day 2023",
+        cert_frontendday_d: "Participação no Frontend Day 2023, evento da comunidade Front End CE com 8 horas de conteúdo sobre desenvolvimento front-end.",
+        cert_speedrun_t: "Workshop TypeScript SpeedRun 2023",
+        cert_speedrun_d: "Workshop “TypeScript SpeedRun: aprendendo TypeScript com desafios do mundo real”, ministrado por Abraão Alves, com 4 horas de carga horária.",
+        cert_hacker_t: "Mini-treinamento Hacker Investigador 2022",
+        cert_hacker_d: "Treinamento intensivo com fundamentos de investigação digital e OSINT, com 4 horas de carga horária.",
+        cert_omni_t: "Semana OmniStack 11 — Rocketseat",
+        cert_omni_d: "Conclusão da Semana OmniStack 11 em 29/03/2020, com 10 horas de carga horária em Node.js, ReactJS e React Native e desenvolvimento do projeto Be The Hero.",
         about_kicker: "Sobre mim",
         about_title: "Código limpo, obsessão por resultado",
         about_h: "Prazer, Claudio 👋",
@@ -813,7 +1050,7 @@
       "en-US": {
         skip: "Skip to content",
         brand_sub: "Fullstack Developer",
-        nav_about: "About", nav_stack: "Stack", nav_projects: "Projects", nav_path: "Journey", nav_faq: "FAQ", nav_contact: "Contact",
+        nav_about: "About", nav_stack: "Stack", nav_projects: "Projects", nav_certs: "Certificates", nav_path: "Journey", nav_faq: "FAQ", nav_contact: "Contact",
         ai_title: "30-second summary:",
         ai_1: "<strong>Who:</strong> Claudio Bezerra, fullstack developer based in Brazil, coding since 2020.",
         ai_2: "<strong>Stack:</strong> React, TypeScript, Node.js, Express, PostgreSQL with Prisma ORM, Docker and Git.",
@@ -865,6 +1102,28 @@
         p_openrun: "Record walks and runs with total privacy: a local-first Android app with no account and no cloud. Live GPS, history, kilometre splits and export to GPX, FIT, PDF and Excel.",
         card_code: "View code ↗",
         projects_more: "Explore all repositories on GitHub ↗",
+        certs_kicker: "Credentials",
+        certs_title: "Certificates & achievements",
+        certs_sub: "Hackathons, workshops and training programs that are part of my journey. Click any card to open the original PDF certificate.",
+        cert_view: "View certificate (PDF) ↗",
+        cert_project: "View project ↗",
+        cert_demo: "Live demo ↗",
+        cert_hacklab_t: "Hacklab Glina 2026 — Semifinalist",
+        cert_hacklab_d: "Semifinalist at Hacklab Glina 2026 with team Minudência, recognized for creativity and dedication to making international finance clearer, more accessible and safer.",
+        cert_nasa_t: "NASA Space Apps Challenge 2026",
+        cert_nasa_d: "Galactic Problem Solver certificate for outstanding participation in the November 14–15, 2026 challenge with Carcará Orbit, a heat hotspot monitoring dashboard and API.",
+        cert_codace_t: "CODA.CE — Capture The Flag 1st Edition",
+        cert_codace_d: "Participation in the first edition of the CTF hosted by LASEC and CODA.CE, with 8 hours of workload.",
+        cert_nlw_t: "NLW Agents 2025 — Rocketseat",
+        cert_nlw_d: "Participation in NLW Agents — Advanced (Jul 7–12, 2025), building a full-stack app with Node.js, Fastify, Docker, PostgreSQL with Drizzle ORM, React, Vite, Tailwind CSS and AI with Gemini.",
+        cert_frontendday_t: "Frontend Day 2023",
+        cert_frontendday_d: "Participation in Frontend Day 2023, a Front End CE community event with 8 hours of front-end development content.",
+        cert_speedrun_t: "TypeScript SpeedRun Workshop 2023",
+        cert_speedrun_d: "“TypeScript SpeedRun: learning TypeScript with real-world challenges” workshop taught by Abraão Alves, with 4 hours of workload.",
+        cert_hacker_t: "Hacker Investigador Mini-training 2022",
+        cert_hacker_d: "Intensive training on digital investigation and OSINT fundamentals, with 4 hours of workload.",
+        cert_omni_t: "Semana OmniStack 11 — Rocketseat",
+        cert_omni_d: "Completed Semana OmniStack 11 on March 29, 2020, with 10 hours of Node.js, ReactJS and React Native training and the Be The Hero project.",
         about_kicker: "About me",
         about_title: "Clean code, obsessed with outcomes",
         about_h: "Nice to meet you, I'm Claudio 👋",
@@ -955,7 +1214,7 @@
     burger.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("open")));
     mobileMenu.querySelectorAll(".mobile-nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-    window.addEventListener("resize", () => { if (window.innerWidth > 960) setMenu(false); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 1040) setMenu(false); });
 
     // Scrollspy: highlight current section in desktop + mobile nav
     (function scrollspy() {
