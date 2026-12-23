@@ -25,6 +25,8 @@
 
 ## Projetos em destaque [https://claudiobzrr.github.io/portfolio/#projetos](https://claudiobzrr.github.io/portfolio/#projetos)
 
+- Minudência (TypeScript, Fintech, AI, Audit): transforma extratos de investimento em respostas claras com atribuição, citações e auditoria. Hacklab Glina 2026 · Desafio 3. [https://github.com/ClaudioBzrr/minudencia](https://github.com/ClaudioBzrr/minudencia) · [demo](https://minudencia.emvoltadafogueira.xyz)
+- Carcará Orbit (TypeScript, React, NestJS, Docker): painel e API de monitoramento de focos de calor com dados NASA FIRMS. NASA Space Apps Challenge 2026. [https://github.com/carcara-orbit-fortaleza/carcara-orbit](https://github.com/carcara-orbit-fortaleza/carcara-orbit)
 - Clipfy (TypeScript, Node.js, Media): concatena videoclipes de forma simples para criadores. [https://github.com/ClaudioBzrr/clipfy](https://github.com/ClaudioBzrr/clipfy)
 - UserRegister (TypeScript, Auth, Fullstack): base completa de login/cadastro pronta para SaaS. [https://github.com/ClaudioBzrr/UserRegister](https://github.com/ClaudioBzrr/UserRegister)
 - OpenScreenshotter (TypeScript, Open Source, Tooling): screenshots rápidas para QA e documentação. [https://github.com/ClaudioBzrr/openscreenshotter](https://github.com/ClaudioBzrr/openscreenshotter)

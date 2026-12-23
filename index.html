@@ -133,7 +133,9 @@
           { "@type": "ListItem", "position": 3, "url": "https://github.com/ClaudioBzrr/openscreenshotter", "name": "OpenScreenshotter", "description": "Ferramenta open-source de screenshots para QA e documentação." },
           { "@type": "ListItem", "position": 4, "url": "https://github.com/ClaudioBzrr/simple-csv-to-xlsx-converter", "name": "CSV para XLSX Converter", "description": "Converte CSV em XLSX com um comando." },
           { "@type": "ListItem", "position": 5, "url": "https://github.com/ClaudioBzrr/gerador-txt-import-serasa", "name": "Gerador TXT Serasa", "description": "Gera TXT no layout exigido para importação no Serasa." },
-          { "@type": "ListItem", "position": 6, "url": "https://github.com/ClaudioBzrr/open-run", "name": "Open Run", "description": "App Android local-first para registrar caminhadas e corridas, sem conta nem nuvem." }
+          { "@type": "ListItem", "position": 6, "url": "https://github.com/ClaudioBzrr/open-run", "name": "Open Run", "description": "App Android local-first para registrar caminhadas e corridas, sem conta nem nuvem." },
+          { "@type": "ListItem", "position": 7, "url": "https://github.com/ClaudioBzrr/minudencia", "name": "Minudência", "description": "Plataforma que explica extratos de investimento com atribuição, assistente com citações e auditoria de 144/144 meses. Hacklab Glina 2026." },
+          { "@type": "ListItem", "position": 8, "url": "https://github.com/carcara-orbit-fortaleza/carcara-orbit", "name": "Carcará Orbit", "description": "Painel e API de monitoramento de focos de calor com dados NASA FIRMS. NASA Space Apps Challenge 2026." }
         ]
       },
       {
@@ -168,39 +170,55 @@
   </script>
   <style>
     :root {
-      --bg: #070b16;
-      --bg-2: #0b1224;
-      --card: #0f1830;
-      --card-2: #13203d;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #e8eefc;
-      --muted: #9aa8c7;
+      --bg: #060913;
+      --bg-2: #0a1020;
+      --card: #0d1730;
+      --card-2: #12203f;
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #eef4ff;
+      --muted: #9fb0cf;
       --accent: #10b981;
       --accent-2: #34d399;
       --accent-soft: rgba(16, 185, 129, 0.12);
       --violet: #818cf8;
-      --radius: 18px;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
       --max: 1120px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    img, svg { max-width: 100%; height: auto; }
+    img, svg { max-width: 100%; }
     h1, h2, h3, h4, p { overflow-wrap: break-word; }
-    section.block, .hero, .wrap, .hero-grid > *, .stack, .card, .panel, .contact { min-width: 0; }
+    section.block, .hero, .wrap, .hero-grid > *, .stack, .card, .cert-card, .panel, .contact { min-width: 0; }
     section.block[id], div[id] { scroll-margin-top: 84px; }
     body {
       margin: 0;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(900px 480px at 85% -5%, rgba(16,185,129,.14), transparent 60%),
-        radial-gradient(800px 500px at -10% 20%, rgba(129,140,248,.13), transparent 60%),
+        radial-gradient(1100px 620px at 88% -10%, rgba(16,185,129,.17), transparent 62%),
+        radial-gradient(900px 600px at -12% 16%, rgba(129,140,248,.16), transparent 60%),
+        radial-gradient(900px 520px at 50% 105%, rgba(16,185,129,.07), transparent 64%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148,163,184,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+    }
+    header, main, footer { position: relative; z-index: 1; }
     a { color: inherit; }
+    :where(a, button, summary):focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
+    body.menu-open, body.modal-open { overflow: hidden; }
     .skip-link {
       position: absolute; left: 16px; top: -60px; z-index: 100;
       background: var(--accent); color: #04120c; font-weight: 800; font-size: 14px;
@@ -210,22 +228,23 @@
     .skip-link:focus { top: 12px; }
     .ai-summary {
       margin-top: 20px; background: rgba(16,185,129,.07);
-      border: 1px solid rgba(16,185,129,.3); border-radius: 14px;
+      border: 1px solid rgba(16,185,129,.28); border-radius: 14px;
       padding: 18px 20px; font-size: 14px; color: var(--muted);
     }
     .ai-summary strong { color: var(--text); }
     .ai-summary ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; }
-    .faq-list { display: grid; gap: 12px; margin-top: 20px; }
+    .faq-list { display: grid; gap: 11px; margin-top: 20px; }
     .faq-list details {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px 18px; transition: border-color .2s;
+      background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 70%), var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 18px; transition: border-color .2s, background .2s;
     }
-    .faq-list details[open], .faq-list details:hover { border-color: rgba(16,185,129,.45); }
-    .faq-list summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; }
+    .faq-list details[open], .faq-list details:hover { border-color: rgba(52,211,153,.42); }
+    .faq-list summary { cursor: pointer; font-weight: 700; font-size: 14.5px; list-style: none; }
     .faq-list summary::-webkit-details-marker { display: none; }
     .faq-list summary::before { content: "+ "; color: var(--accent-2); font-weight: 800; }
     .faq-list details[open] summary::before { content: "− "; }
-    .faq-list details p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+    .faq-list details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
     .wrap {
       max-width: var(--max);
       margin: 0 auto;
@@ -237,53 +256,70 @@
     /* Header */
     header {
       position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 22, 0.78);
-      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(6, 9, 19, 0.8);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.13);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding-top: 8px; padding-bottom: 8px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-family: "Sora", sans-serif; font-weight: 800; letter-spacing: .2px; text-decoration: none; min-width: 0; flex-shrink: 1; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Sora", sans-serif; font-weight: 800; letter-spacing: .1px; text-decoration: none; min-width: 0; flex-shrink: 1; }
     .brand > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 13px;
       display: grid; place-items: center; font-size: 15px; font-weight: 800; color: #04120c;
       background: linear-gradient(135deg, var(--accent-2), var(--accent));
-      box-shadow: 0 8px 24px rgba(16,185,129,.35);
+      box-shadow: 0 8px 24px rgba(16,185,129,.35), inset 0 1px 0 rgba(255,255,255,.35);
     }
-    .brand small { display: block; font-family: "Inter", sans-serif; font-weight: 500; font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+    .brand small { display: block; font-family: "Inter", sans-serif; font-weight: 500; font-size: 10.5px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
     .links { display: flex; gap: 18px; align-items: center; }
-    .links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 14.5px; transition: color .2s; }
+    .links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 14px; transition: color .2s; }
     .links a:hover { color: #fff; }
     .nav-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .lang-switch {
-      display: flex; background: rgba(148,163,184,.1); border: 1px solid var(--border);
+      display: flex; background: rgba(148,163,184,.09); border: 1px solid var(--border);
       border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0;
     }
     .lang-switch button {
       border: 0; cursor: pointer; font: 700 12px "Inter", sans-serif; letter-spacing: .04em;
-      padding: 8px 13px; border-radius: 999px; background: transparent; color: var(--muted);
+      padding: 8px 12px; border-radius: 999px; background: transparent; color: var(--muted);
       transition: all .2s; min-height: 36px;
     }
     .lang-switch button.active { background: var(--accent); color: #04120c; box-shadow: 0 4px 14px rgba(16,185,129,.4); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none;
       font-weight: 700; font-size: 14.5px; padding: 12px 20px; border-radius: 12px;
-      border: 1px solid transparent; cursor: pointer; transition: transform .18s, box-shadow .18s, background .18s;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform .18s, box-shadow .18s, background .18s, border-color .18s, filter .18s;
       white-space: normal; text-align: center; line-height: 1.35; min-height: 46px;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #04120c; box-shadow: 0 10px 28px rgba(16,185,129,.32); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(16,185,129,.42); }
-    .btn-ghost { background: rgba(148,163,184,.08); border-color: var(--border); color: var(--text); }
-    .btn-ghost:hover { background: rgba(148,163,184,.15); transform: translateY(-2px); }
-    .btn-sm { padding: 9px 15px; font-size: 13.5px; border-radius: 10px; }
-    .hamburger { display: none; background: rgba(148,163,184,.08); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 20px; line-height: 1; padding: 9px 12px; min-width: 44px; min-height: 44px; cursor: pointer; flex-shrink: 0; transition: background .2s, border-color .2s, transform .15s; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #04120c;
+      box-shadow: 0 10px 28px rgba(16,185,129,.3), inset 0 1px 0 rgba(255,255,255,.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(16,185,129,.42); filter: brightness(1.03); }
+    .btn-ghost {
+      background: linear-gradient(180deg, rgba(148,163,184,.11), rgba(148,163,184,.055));
+      border-color: var(--border); color: var(--text);
+    }
+    .btn-ghost:hover { background: rgba(148,163,184,.15); border-color: rgba(52,211,153,.32); transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.985); }
+    .btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 10px; min-height: 44px; }
+    .hamburger {
+      display: none; background: rgba(148,163,184,.08); border: 1px solid var(--border);
+      border-radius: 11px; color: var(--text); font-size: 20px; line-height: 1;
+      padding: 9px 12px; min-width: 44px; min-height: 44px; cursor: pointer; flex-shrink: 0;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
     .hamburger:hover { background: rgba(148,163,184,.16); }
     .hamburger:active { transform: scale(.94); }
-    .mobile-menu { display: none; }
+    .mobile-menu {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: #070b16; border-bottom: 1px solid var(--border); box-shadow: 0 28px 70px rgba(0,0,0,.65);
+      max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain;
+    }
     .mobile-nav { display: grid; gap: 6px; padding: 12px 20px 8px; }
     .mobile-nav a {
-      display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 14px;
-      text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px;
+      display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 11px 14px;
+      text-decoration: none; color: var(--text); font-weight: 600; font-size: 14.5px;
       background: rgba(148,163,184,.06); border: 1px solid var(--border); border-radius: 12px;
       transition: background .18s, border-color .18s, transform .18s;
     }
@@ -298,15 +334,15 @@
     .mobile-nav a.active::before { background: var(--accent); box-shadow: 0 0 10px rgba(16,185,129,.8); }
     .mobile-cta { display: grid; gap: 8px; padding: 8px 20px calc(18px + env(safe-area-inset-bottom)); }
     .mobile-cta .btn { width: 100%; }
-    .mobile-menu.open { display: block; animation: menuDown .28s ease both; }
-    .mobile-menu.open .mobile-nav a { animation: menuItem .32s ease both; }
-    .mobile-menu.open .mobile-nav a:nth-child(1) { animation-delay: .03s; }
-    .mobile-menu.open .mobile-nav a:nth-child(2) { animation-delay: .07s; }
-    .mobile-menu.open .mobile-nav a:nth-child(3) { animation-delay: .11s; }
-    .mobile-menu.open .mobile-nav a:nth-child(4) { animation-delay: .15s; }
-    .mobile-menu.open .mobile-nav a:nth-child(5) { animation-delay: .19s; }
-    .mobile-menu.open .mobile-nav a:nth-child(6) { animation-delay: .23s; }
-    .mobile-menu.open .mobile-nav a:nth-child(7) { animation-delay: .27s; }
+    .mobile-menu.open { display: block; animation: menuDown .22s ease both; }
+    .mobile-menu.open .mobile-nav a { animation: menuItem .28s ease both; }
+    .mobile-menu.open .mobile-nav a:nth-child(1) { animation-delay: .02s; }
+    .mobile-menu.open .mobile-nav a:nth-child(2) { animation-delay: .05s; }
+    .mobile-menu.open .mobile-nav a:nth-child(3) { animation-delay: .08s; }
+    .mobile-menu.open .mobile-nav a:nth-child(4) { animation-delay: .11s; }
+    .mobile-menu.open .mobile-nav a:nth-child(5) { animation-delay: .14s; }
+    .mobile-menu.open .mobile-nav a:nth-child(6) { animation-delay: .17s; }
+    .mobile-menu.open .mobile-nav a:nth-child(7) { animation-delay: .2s; }
     @keyframes menuDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
     @keyframes menuItem { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
     .links a { position: relative; }
@@ -317,141 +353,271 @@
     }
 
     /* Hero */
-    .hero { padding: clamp(40px, 6vw, 72px) 0 30px; position: relative; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+    .hero { padding-top: clamp(40px, 6vw, 76px); padding-bottom: clamp(30px, 4vw, 48px); position: relative; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: clamp(28px, 4vw, 54px); align-items: center; }
     .pill {
       display: inline-flex; align-items: center; gap: 9px;
-      font-size: 13px; font-weight: 600; color: var(--accent-2);
-      background: var(--accent-soft); border: 1px solid rgba(16,185,129,.28);
-      padding: 8px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; color: #a7f3d0;
+      background: rgba(16,185,129,.1); border: 1px solid rgba(52,211,153,.26);
+      padding: 7px 13px; border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
     }
     .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(16,185,129,.6); animation: pulse 2s infinite; }
     @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
-    h1 { font-family: "Sora", sans-serif; font-size: clamp(30px, 4.5vw + 1rem, 58px); line-height: 1.08; margin: 20px 0 16px; letter-spacing: -0.02em; text-wrap: balance; }
-    h1 .grad { background: linear-gradient(92deg, var(--accent-2) 10%, #6ee7b7 40%, var(--violet) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lede { color: var(--muted); font-size: clamp(15px, 1.6vw, 17.5px); max-width: 56ch; margin: 0 0 28px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
-    .stat { background: rgba(148,163,184,.07); border: 1px solid var(--border); border-radius: 14px; padding: 14px 14px; min-width: 0; }
-    .stat strong { display: block; font-family: "Sora", sans-serif; font-size: clamp(18px, 2.4vw, 22px); }
-    .stat span { font-size: 12.5px; color: var(--muted); display: block; line-height: 1.4; }
+    h1 { font-family: "Sora", sans-serif; font-size: clamp(32px, 4.4vw + 1rem, 60px); line-height: 1.06; margin: 18px 0 16px; letter-spacing: -0.03em; text-wrap: balance; }
+    h1 .grad { background: linear-gradient(92deg, var(--accent-2) 8%, #6ee7b7 38%, var(--violet) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { color: #b6c4df; font-size: clamp(15px, 1.4vw, 17px); max-width: 58ch; margin: 0 0 26px; line-height: 1.65; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: none; }
+    .stat {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(148,163,184,.09), rgba(148,163,184,.035));
+      border: 1px solid var(--border); border-radius: 14px; padding: 13px 12px; min-width: 0;
+    }
+    .stat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(52,211,153,.6), transparent); }
+    .stat strong { display: block; font-family: "Sora", sans-serif; font-size: clamp(18px, 2vw, 22px); line-height: 1.15; }
+    .stat span { font-size: 11.5px; color: var(--muted); display: block; line-height: 1.35; margin-top: 3px; }
 
     .profile-card {
-      background: linear-gradient(180deg, var(--card-2), var(--card));
-      border: 1px solid var(--border); border-radius: 22px; padding: clamp(20px, 3vw, 28px);
-      box-shadow: var(--shadow); position: relative; overflow: hidden; width: 100%;
+      background: linear-gradient(155deg, rgba(16,185,129,.14), rgba(129,140,248,.09) 45%, rgba(13,23,48,.96) 82%);
+      border: 1px solid rgba(148,163,184,.22); border-radius: 24px; padding: clamp(20px, 2.6vw, 26px);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.06); position: relative; overflow: hidden; width: 100%;
     }
-    .profile-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 120px; background: radial-gradient(400px 120px at 50% 0%, rgba(16,185,129,.22), transparent 70%); }
-    .profile-top { display: flex; gap: 16px; align-items: center; position: relative; min-width: 0; }
-    .avatar { width: 84px; height: 84px; border-radius: 50%; border: 3px solid var(--accent); object-fit: cover; background: #000; flex-shrink: 0; }
-    .profile-top h2 { margin: 0; font-family: "Sora", sans-serif; font-size: clamp(17px, 2.4vw, 20px); }
-    .profile-top p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
-    .profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; position: relative; }
-    .tag { font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.25); color: #a7f3d0; }
+    .profile-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; background: radial-gradient(420px 130px at 50% 0%, rgba(16,185,129,.22), transparent 72%); pointer-events: none; }
+    .profile-top { display: flex; gap: 15px; align-items: center; position: relative; min-width: 0; }
+    .avatar { width: 80px; height: 80px; border-radius: 50%; border: 2px solid rgba(52,211,153,.85); box-shadow: 0 0 0 5px rgba(16,185,129,.12); object-fit: cover; background: #000; flex-shrink: 0; }
+    .profile-top h2 { margin: 0; font-family: "Sora", sans-serif; font-size: clamp(18px, 2.2vw, 21px); line-height: 1.25; }
+    .profile-top p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0; position: relative; }
+    .tag { font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.25); color: #a7f3d0; }
     .tag.dim { background: rgba(148,163,184,.1); border-color: var(--border); color: var(--muted); }
-    .profile-row { display: flex; gap: 10px; position: relative; }
+    .profile-text { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; line-height: 1.58; position: relative; }
+    .profile-facts {
+      list-style: none; padding: 14px 0 0; margin: 0 0 16px;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; position: relative;
+    }
+    .profile-facts li { min-width: 0; }
+    .profile-facts span { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+    .profile-facts strong { display: block; font-size: 11.5px; color: var(--text); line-height: 1.35; margin-top: 2px; }
+    .profile-row { display: flex; gap: 9px; position: relative; }
     .profile-row .btn { flex: 1 1 0; justify-content: center; min-width: 0; }
 
     /* Sections */
-    section.block { padding: clamp(36px, 6vw, 56px) 0; }
-    .kicker { color: var(--accent-2); font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 10px; }
-    h2.title { font-family: "Sora", sans-serif; font-size: clamp(22px, 2.6vw + 1rem, 34px); margin: 0 0 12px; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
-    .sub { color: var(--muted); max-width: 68ch; margin: 0 0 26px; font-size: clamp(14px, 1.6vw, 16px); }
+    section.block { padding-top: clamp(48px, 7vw, 82px); padding-bottom: clamp(48px, 7vw, 82px); }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-2); font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
+    .kicker::before { content: ""; width: 20px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-2), transparent); }
+    h2.title { font-family: "Sora", sans-serif; font-size: clamp(24px, 2.4vw + 1rem, 38px); margin: 0 0 12px; letter-spacing: -0.02em; line-height: 1.16; text-wrap: balance; }
+    .sub { color: var(--muted); max-width: 66ch; margin: 0 0 28px; font-size: clamp(14px, 1.4vw, 16px); line-height: 1.65; }
 
     .stack-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .stack {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; transition: transform .2s, border-color .2s;
+      background: linear-gradient(180deg, rgba(255,255,255,.035), transparent 65%), var(--card);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; transition: transform .2s, border-color .2s, box-shadow .2s;
     }
-    .stack:hover { transform: translateY(-4px); border-color: rgba(16,185,129,.45); }
-    .stack svg { width: 40px; height: 40px; display: block; }
+    .stack:hover { transform: translateY(-4px); border-color: rgba(52,211,153,.4); box-shadow: 0 16px 36px rgba(0,0,0,.32); }
+    .stack > svg { width: 40px; height: 40px; display: block; padding: 7px; border-radius: 12px; background: rgba(148,163,184,.08); border: 1px solid var(--border); box-sizing: border-box; }
     .stack svg.stack-express { filter: brightness(0) invert(1); }
-    .stack h3 { margin: 12px 0 6px; font-size: 16px; }
-    .stack p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .stack h3 { margin: 12px 0 5px; font-size: 15.5px; font-family: "Sora", sans-serif; line-height: 1.25; }
+    .stack p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
+    .projects-featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .card {
-      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--card);
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
-      display: flex; flex-direction: column; gap: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,.035), transparent 65%), var(--card);
+      border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; gap: 11px; min-width: 0;
       transition: transform .22s, border-color .22s, box-shadow .22s;
     }
-    .card:hover { transform: translateY(-5px); border-color: rgba(16,185,129,.5); box-shadow: 0 18px 44px rgba(0,0,0,.4); }
-    .card-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--accent-soft); border: 1px solid rgba(16,185,129,.3); }
-    .card h3 { margin: 0; font-size: 17.5px; font-family: "Sora", sans-serif; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(52,211,153,.45); box-shadow: 0 18px 44px rgba(0,0,0,.4); }
+    .card-featured {
+      padding: 22px;
+      background: linear-gradient(155deg, rgba(16,185,129,.14), rgba(129,140,248,.08) 52%, rgba(13,23,48,.96) 100%);
+      border-color: rgba(52,211,153,.24);
+    }
+    .card-icon {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      color: var(--accent-2); background: linear-gradient(135deg, rgba(16,185,129,.17), rgba(129,140,248,.13));
+      border: 1px solid rgba(52,211,153,.24); flex: none;
+    }
+    .card-icon svg { width: 21px; height: 21px; display: block; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card-badge {
+      display: inline-flex; align-items: center; width: fit-content;
+      font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: #a7f3d0; background: rgba(16,185,129,.1); border: 1px solid rgba(52,211,153,.25);
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .card-featured h3 { font-size: 20px; }
+    .card h3 { margin: 0; font-size: 17px; font-family: "Sora", sans-serif; line-height: 1.3; }
+    .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.58; flex: 1; }
+    .card-featured p { color: #b9c7e2; font-size: 14px; }
     .card-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .mini { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(148,163,184,.1); border: 1px solid var(--border); color: #cbd5e1; }
-    .card-foot { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
-    .card-foot a { flex: 1 1 140px; text-align: center; }
+    .mini { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(148,163,184,.1); border: 1px solid var(--border); color: #cbd5e1; }
+    .card-foot { display: flex; gap: 9px; margin-top: 4px; flex-wrap: wrap; }
+    .card-foot a { flex: 1 1 130px; text-align: center; }
+    .group-head { display: flex; align-items: center; gap: 12px; margin: 28px 0 14px; color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .group-head::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, var(--border), transparent); }
+    [hidden] { display: none !important; }
+
+    .cert-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 13px;
+      border-radius: 999px; border: 1px solid var(--border); background: rgba(148,163,184,.06);
+      color: var(--muted); font: 700 12.5px "Inter", sans-serif; cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-btn b { font-size: 10.5px; font-weight: 800; color: var(--accent-2); background: rgba(16,185,129,.1); padding: 1px 6px; border-radius: 999px; }
+    .filter-btn:hover { border-color: rgba(52,211,153,.35); color: var(--text); }
+    .filter-btn.active { color: #04120c; background: linear-gradient(135deg, var(--accent-2), var(--accent)); border-color: transparent; box-shadow: 0 6px 16px rgba(16,185,129,.25); }
+    .filter-btn.active b { color: #04120c; background: rgba(4,18,12,.14); }
 
     .certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .cert-card {
-      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--card);
-      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.035), transparent 65%), var(--card);
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
       display: flex; flex-direction: column; min-width: 0;
       transition: transform .22s, border-color .22s, box-shadow .22s;
     }
-    .cert-card:hover { transform: translateY(-5px); border-color: rgba(16,185,129,.5); box-shadow: 0 18px 44px rgba(0,0,0,.4); }
-    .cert-thumb { display: block; background: #fff; border-bottom: 1px solid var(--border); overflow: hidden; aspect-ratio: 840 / 594; }
-    .cert-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .35s ease; }
-    .cert-card:hover .cert-thumb img { transform: scale(1.025); }
-    .cert-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; flex: 1; min-width: 0; }
-    .cert-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .cert-top h3 { margin: 0; font-family: "Sora", sans-serif; font-size: 16.5px; line-height: 1.3; }
-    .cert-year { flex: none; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: var(--accent-2); background: var(--accent-soft); border: 1px solid rgba(16,185,129,.3); border-radius: 999px; padding: 4px 9px; }
-    .cert-org { margin: 5px 0 0; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
-    .cert-desc { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
-    .cert-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .cert-foot { display: flex; gap: 9px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
-    .cert-foot .btn { flex: 1 1 130px; }
+    .cert-card:hover { transform: translateY(-5px); border-color: rgba(52,211,153,.45); box-shadow: 0 18px 44px rgba(0,0,0,.4); }
+    .cert-thumb {
+      position: relative; display: grid; place-items: center; padding: 14px; overflow: hidden;
+      background: linear-gradient(145deg, rgba(16,185,129,.12), rgba(129,140,248,.09));
+      border-bottom: 1px solid var(--border); min-width: 0;
+    }
+    .cert-thumb img {
+      display: block; width: 100%; height: auto; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.12); box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      transition: transform .35s ease;
+    }
+    .cert-card:hover .cert-thumb img { transform: scale(1.02); }
+    .cert-zoom {
+      position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 700; color: #eef4ff; background: rgba(6,9,19,.8);
+      border: 1px solid rgba(148,163,184,.32); padding: 5px 9px; border-radius: 999px;
+      backdrop-filter: blur(8px); opacity: 0; transform: translateY(4px);
+      transition: opacity .2s, transform .2s; pointer-events: none;
+    }
+    .cert-zoom svg { width: 12px; height: 12px; display: block; }
+    .cert-card:hover .cert-zoom, .cert-thumb:focus-visible .cert-zoom { opacity: 1; transform: none; }
+    .cert-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; flex: 1; min-width: 0; justify-content: center; }
+    .cert-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .cert-top h3 { margin: 0; font-family: "Sora", sans-serif; font-size: 15.5px; line-height: 1.3; }
+    .cert-year { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--accent-2); background: var(--accent-soft); border: 1px solid rgba(52,211,153,.3); border-radius: 999px; padding: 3px 8px; }
+    .cert-org { margin: 4px 0 0; color: var(--muted); font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    .cert-desc { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.52; }
+    .cert-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cert-tags .mini { font-size: 10px; padding: 3px 8px; }
+    .cert-foot { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 2px; padding-top: 5px; }
+    .cert-foot .btn { flex: 1 1 auto; padding: 8px 10px; font-size: 12px; border-radius: 9px; min-height: 44px; white-space: nowrap; }
 
     .about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px; }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(20px, 3vw, 26px); min-width: 0; }
-    .panel h3 { margin: 0 0 12px; font-family: "Sora", sans-serif; }
-    .panel p, .panel li { color: var(--muted); font-size: 14.5px; }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 60%), var(--card);
+      border: 1px solid var(--border); border-radius: 18px; padding: clamp(20px, 3vw, 26px); min-width: 0;
+    }
+    .panel h3 { margin: 0 0 12px; font-family: "Sora", sans-serif; font-size: 18px; }
+    .panel p, .panel li { color: var(--muted); font-size: 14px; line-height: 1.62; }
     .check { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
     .check li { display: flex; gap: 10px; align-items: flex-start; }
     .check b { color: var(--text); }
-    .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid rgba(16,185,129,.35); color: var(--accent-2); font-size: 13px; font-weight: 800; }
+    .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid rgba(52,211,153,.35); color: var(--accent-2); font-size: 13px; font-weight: 800; }
 
-    .timeline { display: grid; gap: 12px; margin-top: 6px; }
-    .t-item { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: rgba(148,163,184,.05); }
-    .t-item strong { font-size: 13px; color: var(--accent-2); white-space: nowrap; }
-    .t-item h4 { margin: 0 0 4px; font-size: 14.5px; }
-    .t-item p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .timeline { display: grid; gap: 10px; margin-top: 6px; }
+    .t-item {
+      display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 14px; padding: 13px 14px;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: linear-gradient(90deg, rgba(16,185,129,.055), rgba(148,163,184,.04));
+      transition: border-color .2s, transform .2s;
+    }
+    .t-item:hover { border-color: rgba(52,211,153,.32); transform: translateX(2px); }
+    .t-item strong { font-size: 12.5px; color: var(--accent-2); white-space: nowrap; }
+    .t-item h4 { margin: 0 0 4px; font-size: 14px; }
+    .t-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
 
     .contact {
-      background: linear-gradient(135deg, rgba(16,185,129,.14), rgba(129,140,248,.12)), var(--card);
-      border: 1px solid rgba(16,185,129,.3); border-radius: 24px; padding: clamp(22px, 4vw, 46px);
+      background: linear-gradient(140deg, rgba(16,185,129,.16), rgba(129,140,248,.12) 55%, rgba(13,23,48,.98));
+      border: 1px solid rgba(52,211,153,.26); border-radius: 24px; padding: clamp(22px, 4vw, 44px);
       display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(18px, 3vw, 28px); align-items: center;
-      box-shadow: var(--shadow); overflow: hidden;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.06); overflow: hidden;
     }
-    .contact h2 { font-family: "Sora", sans-serif; margin: 0 0 10px; font-size: clamp(22px, 2.6vw + 1rem, 34px); line-height: 1.2; text-wrap: balance; }
-    .contact p { color: var(--muted); margin: 0 0 22px; }
-    .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .contact-side { display: grid; gap: 10px; min-width: 0; align-content: start; }
-    .contact-line { display: flex; align-items: center; gap: 12px; background: rgba(7,11,22,.5); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14px; text-decoration: none; min-width: 0; overflow: hidden; min-height: 56px; transition: border-color .2s, background .2s, transform .18s; }
+    .contact h2 { font-family: "Sora", sans-serif; margin: 0 0 10px; font-size: clamp(22px, 2.4vw + 1rem, 34px); line-height: 1.18; text-wrap: balance; letter-spacing: -0.02em; }
+    .contact p { color: #b6c4df; margin: 0 0 22px; font-size: 14.5px; }
+    .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .contact-side { display: grid; gap: 9px; min-width: 0; align-content: start; }
+    .contact-line { display: flex; align-items: center; gap: 12px; background: rgba(6,9,19,.52); border: 1px solid var(--border); border-radius: 13px; padding: 11px 13px; font-size: 14px; text-decoration: none; min-width: 0; overflow: hidden; min-height: 58px; transition: border-color .2s, background .2s, transform .18s; }
     .contact-ico {
-      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 22px; line-height: 1;
-      background: var(--accent-soft); border: 1px solid rgba(16,185,129,.3);
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center; color: var(--accent-2);
+      background: linear-gradient(135deg, rgba(16,185,129,.18), rgba(129,140,248,.12)); border: 1px solid rgba(52,211,153,.25);
       align-self: center;
     }
+    .contact-ico svg { width: 19px; height: 19px; display: block; }
     .contact-line > div { min-width: 0; flex: 1; }
-    .contact-line > div b { display: block; font-size: 14px; }
+    .contact-line > div b { display: block; font-size: 13.5px; }
     .contact-line > div b, .contact-line > div span { overflow: hidden; text-overflow: ellipsis; overflow-wrap: anywhere; }
-    .contact-line:hover { border-color: rgba(16,185,129,.5); }
-    .contact-line > div span { color: var(--muted); font-size: 12.5px; display: block; }
+    .contact-line:hover { border-color: rgba(52,211,153,.42); background: rgba(6,9,19,.7); }
+    .contact-line > div span { color: var(--muted); font-size: 12px; display: block; }
 
-    footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: 13.5px; }
+    /* Certificate viewer modal */
+    .cert-modal {
+      border: 0; padding: 0; margin: auto; width: min(1140px, calc(100vw - 32px)); max-width: 1140px;
+      background: transparent; color: var(--text);
+    }
+    .cert-modal:focus { outline: none; }
+    .cert-modal::backdrop { background: rgba(3, 6, 14, 0.82); backdrop-filter: blur(8px); }
+    .cert-modal[open] { animation: modalIn .2s ease both; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+    .cert-modal-panel {
+      position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr); gap: 18px;
+      background: linear-gradient(155deg, rgba(16,185,129,.13), rgba(129,140,248,.09) 45%, #0d1730 82%);
+      border: 1px solid rgba(148,163,184,.28); border-radius: 22px; padding: 16px;
+      box-shadow: 0 32px 90px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.07);
+      max-height: calc(100dvh - 32px); overflow: auto;
+    }
+    .cert-modal-media {
+      display: grid; place-items: center; padding: 10px; border-radius: 16px;
+      background: linear-gradient(145deg, rgba(16,185,129,.1), rgba(129,140,248,.08));
+      border: 1px solid var(--border); min-width: 0;
+    }
+    .cert-modal-media img {
+      display: block; width: 100%; height: auto; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14); box-shadow: 0 18px 44px rgba(0,0,0,.45);
+    }
+    .cert-modal-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 4px 2px; }
+    .cert-modal-head { display: flex; flex-direction: column; gap: 5px; padding-right: 38px; }
+    .cert-modal-head .cert-year { align-self: flex-start; }
+    .cert-modal-head h3 { margin: 0; font-family: "Sora", sans-serif; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
+    .cert-modal-org { margin: 0; color: var(--accent-2); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .cert-modal-desc { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.62; }
+    .cert-modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cert-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .cert-modal-actions .btn { flex: 1 1 auto; }
+    .cert-modal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+    .cert-modal-nav button {
+      background: rgba(148,163,184,.08); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 8px 12px; font: 600 12.5px "Inter", sans-serif;
+      min-height: 44px; cursor: pointer; transition: background .2s, border-color .2s;
+    }
+    .cert-modal-nav button:hover { background: rgba(148,163,184,.16); border-color: rgba(52,211,153,.35); }
+    .cert-modal-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .cert-modal-close {
+      position: absolute; top: 12px; right: 12px; z-index: 2; width: 42px; height: 42px;
+      border-radius: 12px; border: 1px solid var(--border); background: rgba(6,9,19,.78);
+      color: var(--text); font-size: 17px; line-height: 1; cursor: pointer;
+      display: grid; place-items: center; backdrop-filter: blur(8px);
+      transition: background .2s, border-color .2s;
+    }
+    .cert-modal-close:hover { border-color: rgba(52,211,153,.4); background: rgba(6,9,19,.95); }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: 13px; background: rgba(6,9,19,.35); }
     .foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
 
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
     .reveal.visible { opacity: 1; transform: none; }
 
     @media (max-width: 1100px) {
-      .hero-grid { gap: 28px; }
+      .hero-grid { gap: 30px; }
       .stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -459,59 +625,164 @@
       .links, .nav-cta .btn { display: none; }
       .hamburger { display: inline-flex; align-items: center; justify-content: center; }
     }
+    @media (max-width: 1000px) {
+      .certs { grid-template-columns: minmax(0, 1fr); }
+      .cert-card { display: grid; grid-template-columns: clamp(240px, 38%, 360px) minmax(0, 1fr); align-items: stretch; }
+      .cert-thumb { border-bottom: 0; border-right: 1px solid var(--border); padding: 10px; }
+      .cert-body { padding: 14px 16px; }
+    }
     @media (max-width: 960px) {
       .hero-grid, .about-grid, .contact { grid-template-columns: minmax(0, 1fr); }
       .stats { max-width: none; }
-      /* Tablet/phone: contact rows always stay single-column, icon left + text right on one row */
       .contact { align-items: start; }
       .contact-side { grid-template-columns: minmax(0, 1fr); }
       .contact-line { flex-direction: row; align-items: center; flex-wrap: nowrap; }
+      .profile-card { max-width: 620px; }
+    }
+    @media (hover: none) {
+      .cert-zoom { opacity: 1; transform: none; }
     }
     @media (max-width: 720px) {
       .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .projects, .certs { grid-template-columns: minmax(0, 1fr); }
-      .hero-actions .btn { flex: 1 1 160px; }
-      .contact-actions .btn { flex: 1 1 200px; }
+      .projects, .certs, .projects-featured { grid-template-columns: minmax(0, 1fr); }
+      .cert-card { grid-template-columns: clamp(180px, 36%, 240px) minmax(0, 1fr); }
+      .cert-thumb { padding: 9px; }
+      .cert-body { padding: 13px 14px; gap: 6px; justify-content: center; }
+      .cert-card .cert-desc { display: none; }
+      .cert-zoom { opacity: 1; transform: none; }
+      .cert-zoom span { display: none; }
+      .cert-modal { width: calc(100vw - 16px); }
+      .cert-modal-panel { display: flex; flex-direction: column; grid-template-columns: none; gap: 10px; padding: 10px; border-radius: 18px; max-height: calc(100dvh - 16px); overflow: hidden; }
+      .cert-modal-media { flex: 0 1 auto; min-height: 0; padding: 6px; }
+      .cert-modal-media img { width: auto; max-width: 100%; max-height: 32dvh; margin: 0 auto; }
+      .cert-modal-body { flex: 0 1 auto; min-height: 0; gap: 7px; padding: 0 2px; }
+      .cert-modal-head { gap: 3px; padding-right: 32px; }
+      .cert-modal-head h3 { font-size: 17px; }
+      .cert-modal-org { font-size: 10px; }
+      .cert-modal-desc { font-size: 12.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .cert-modal-tags .mini { font-size: 10px; padding: 3px 7px; }
+      .cert-modal-actions { gap: 6px; }
+      .cert-modal-actions .btn { flex: 1 1 auto; padding: 8px 9px; font-size: 12px; min-height: 42px; border-radius: 9px; white-space: nowrap; }
+      .cert-modal-nav { padding-top: 8px; gap: 6px; }
+      .cert-modal-nav button { min-height: 42px; padding: 7px 10px; font-size: 12px; }
+      .cert-modal-count { font-size: 11px; }
+      .cert-modal-close { top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 11px; font-size: 16px; }
+      .hero-actions .btn { flex: 1 1 150px; }
+      .contact-actions .btn { flex: 1 1 190px; }
       .foot { flex-direction: column; align-items: flex-start; }
-      /* Phone: contact rows stack full-width again, icon back inline */
       .contact-side { grid-template-columns: minmax(0, 1fr); }
-      .contact-line { flex-direction: row; align-items: center; gap: 12px; padding: 14px; min-height: 64px; }
+      .contact-line { flex-direction: row; align-items: center; gap: 12px; padding: 12px 13px; min-height: 62px; }
       .contact-line:active { transform: scale(.99); }
+    }
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 480px) {
       .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
       .brand { gap: 9px; font-size: 14.5px; }
       .brand small { display: none; }
-      .brand-mark { width: 34px; height: 34px; font-size: 13px; border-radius: 10px; }
-      .lang-switch button { padding: 7px 10px; min-height: 34px; font-size: 11px; }
-      .hamburger { min-width: 42px; min-height: 42px; }
-      .mobile-nav { padding: 12px 16px 6px; }
+      .brand-mark { width: 36px; height: 36px; font-size: 13px; border-radius: 11px; }
+      .lang-switch button { padding: 7px 9px; min-height: 34px; font-size: 10.5px; }
+      .hamburger { min-width: 42px; min-height: 42px; padding: 8px 11px; }
+      .mobile-nav { padding: 10px 16px 6px; }
       .mobile-cta { padding: 6px 16px calc(16px + env(safe-area-inset-bottom)); }
-      .pill { font-size: 12px; max-width: 100%; }
-      .hero-actions { flex-direction: column; align-items: stretch; }
-      .hero-actions .btn { flex: none; width: 100%; }
-      .stats { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-      .stack-grid { grid-template-columns: minmax(0, 1fr); }
-      .stack { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
-      .stack svg { width: 34px; height: 34px; grid-row: span 2; }
-      .stack h3 { margin: 2px 0 4px; }
-      .stack p { grid-column: 2; }
+      .pill { font-size: 11.5px; padding: 6px 11px; max-width: 100%; }
+      .hero { padding-top: 30px; padding-bottom: 26px; }
+      h1 { font-size: clamp(30px, 8.8vw, 42px); margin-top: 14px; }
+      .lede { font-size: 14.5px; line-height: 1.6; margin-bottom: 22px; }
+      .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+      .hero-actions .btn:first-child { grid-column: 1 / -1; }
+      .hero-actions .btn { width: auto; min-height: 46px; padding: 10px 12px; font-size: 13px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .stat { padding: 11px 12px; }
+      .stat strong { font-size: 18px; }
+      .stat span { font-size: 10.5px; }
+      .profile-card { padding: 17px; border-radius: 20px; }
       .profile-top { gap: 12px; }
-      .avatar { width: 64px; height: 64px; }
-      .profile-row { flex-direction: column; }
-      .profile-row .btn { width: 100%; }
-      .t-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .avatar { width: 62px; height: 62px; border-width: 2px; }
+      .profile-top h2 { font-size: 17.5px; }
+      .profile-top p { font-size: 12px; }
+      .profile-tags { margin: 13px 0; gap: 6px; }
+      .tag { font-size: 10.5px; padding: 4px 8px; }
+      .profile-text { font-size: 13px; margin-bottom: 13px; }
+      .profile-facts { padding-top: 12px; margin-bottom: 13px; gap: 6px; }
+      .profile-facts span { font-size: 10px; }
+      .profile-facts strong { font-size: 11px; }
+      .profile-row { flex-direction: row; }
+      .profile-row .btn { width: auto; flex: 1 1 0; }
+      section.block { padding-top: 42px; padding-bottom: 42px; }
+      h2.title { font-size: 26px; }
+      .sub { font-size: 14px; margin-bottom: 22px; }
+      .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stack { padding: 14px; border-radius: 16px; display: block; }
+      .stack > svg { width: 34px; height: 34px; padding: 6px; border-radius: 10px; }
+      .stack h3 { font-size: 14px; margin: 10px 0 4px; }
+      .stack p { font-size: 11.5px; line-height: 1.45; }
+      .projects-featured { gap: 12px; }
+      .card { padding: 17px; border-radius: 16px; }
+      .card-featured { padding: 19px; }
+      .card-featured h3 { font-size: 18.5px; }
+      .card h3 { font-size: 16px; }
+      .card p { font-size: 13px; }
+      .group-head { margin: 22px 0 12px; }
+      .cert-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-left: -2px; margin-right: -2px; scrollbar-width: none; }
+      .cert-filters::-webkit-scrollbar { display: none; }
+      .filter-btn { flex: 0 0 auto; min-height: 44px; }
+      .cert-card { display: flex; flex-direction: column; border-radius: 18px; }
+      .cert-thumb { border-right: 0; border-bottom: 1px solid var(--border); padding: 10px; }
+      .cert-thumb img { border-radius: 10px; }
+      .cert-zoom { top: 14px; right: 14px; padding: 4px 7px; font-size: 9.5px; gap: 4px; }
+      .cert-zoom svg { width: 10px; height: 10px; }
+      .cert-zoom span { display: inline; }
+      .cert-body { padding: 14px 15px 16px; gap: 8px; justify-content: flex-start; }
+      .cert-top { gap: 8px; }
+      .cert-top h3 { font-size: 16px; line-height: 1.3; }
+      .cert-org { font-size: 10px; margin-top: 4px; }
+      .cert-year { font-size: 10px; padding: 3px 8px; }
+      .cert-card .cert-tags { display: flex; gap: 6px; }
+      .cert-card .cert-tags .mini { font-size: 10px; padding: 4px 8px; }
+      .cert-foot { gap: 6px; padding-top: 4px; margin-top: 2px; }
+      .cert-foot .btn { flex: 1 1 auto; padding: 8px 9px; font-size: 11.5px; min-height: 44px; }
+      .cert-modal-close { top: 6px; right: 6px; width: 34px; height: 34px; border-radius: 10px; font-size: 15px; }
+      .cert-modal-head { padding-right: 28px; }
+      .cert-modal-head h3 { font-size: 16px; }
+      .about-grid { gap: 12px; }
+      .panel { padding: 18px; border-radius: 16px; }
+      .panel h3 { font-size: 17px; }
+      .panel p, .panel li { font-size: 13.5px; }
+      .ai-summary { padding: 14px 15px; font-size: 13px; }
+      .t-item { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 13px; }
       .t-item strong { white-space: normal; }
-      .contact { border-radius: 18px; }
-      /* Compact side-by-side buttons instead of giant full-width stacked blocks */
-      .contact-actions { flex-direction: row; align-items: stretch; gap: 10px; }
-      .contact-actions .btn { flex: 1 1 0; width: auto; min-height: 42px; padding: 10px 12px; font-size: 13px; border-radius: 10px; }
+      .contact { border-radius: 18px; padding: 20px 18px; }
+      .contact p { font-size: 13.5px; margin-bottom: 17px; }
+      .contact-actions { flex-direction: row; align-items: stretch; gap: 8px; }
+      .contact-actions .btn { flex: 1 1 0; width: auto; min-height: 44px; padding: 9px 10px; font-size: 12.5px; border-radius: 10px; }
+      .contact-line { padding: 10px 11px; min-height: 56px; gap: 10px; }
+      .contact-ico { width: 38px; height: 38px; border-radius: 10px; }
+      footer { padding: 22px 0 28px; font-size: 12.5px; }
+      .foot { gap: 8px; }
     }
     @media (max-width: 380px) {
-      /* Very small phones: keep only logo mark so lang-switch + burger never overflow */
+      .nav { gap: 6px; }
+      .brand { gap: 8px; font-size: 13.5px; }
+      .brand-mark { width: 34px; height: 34px; font-size: 12.5px; border-radius: 10px; }
+      .nav-cta { gap: 6px; }
+      .lang-switch button { padding: 6px 7px; font-size: 10px; min-height: 32px; }
+    }
+    @media (max-width: 360px) {
+      .stack-grid { grid-template-columns: minmax(0, 1fr); }
+      .cert-filters { flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
+      .filter-btn { flex: 0 0 auto; padding: 6px 10px; min-height: 44px; font-size: 12px; gap: 5px; }
+      .cert-zoom { top: 12px; right: 12px; padding: 3px 6px; font-size: 9px; }
+      .cert-zoom svg { width: 9px; height: 9px; }
+      .cert-modal-close { top: 5px; right: 5px; width: 30px; height: 30px; border-radius: 9px; font-size: 14px; }
+      .cert-modal-head { padding-right: 24px; }
+      .cert-modal-head h3 { font-size: 15.5px; }
+      .cert-modal-media img { max-height: 30dvh; }
+      .cert-modal-desc { font-size: 12px; }
+    }
+    @media (max-width: 340px) {
       .brand > span:last-child { display: none; }
-      .nav { gap: 8px; }
-      .nav-cta { gap: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -519,6 +790,7 @@
       .reveal { opacity: 1; transform: none; }
     }
   </style>
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#top" data-i18n="skip">Pular para o conteúdo</a>
@@ -578,7 +850,8 @@
           </div>
           <div class="stats">
             <div class="stat"><strong>6+</strong><span data-i18n="stat_years">anos programando</span></div>
-            <div class="stat"><strong>20+</strong><span data-i18n="stat_repos">repositórios públicos</span></div>
+            <div class="stat"><strong>50+</strong><span data-i18n="stat_repos">repositórios públicos</span></div>
+            <div class="stat"><strong>8</strong><span data-i18n="stat_certs">certificados</span></div>
             <div class="stat"><strong>Full</strong><span data-i18n="stat_stack">stack: front + back</span></div>
           </div>
         </div>
@@ -594,7 +867,12 @@
             <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span>
             <span class="tag dim">Express</span><span class="tag dim">PostgreSQL</span><span class="tag dim">REST APIs</span>
           </div>
-          <p style="color:var(--muted);font-size:14px;margin:0 0 18px" data-i18n="profile_text">Foco em código limpo, performance, experiência do usuário e experiência do desenvolvedor. Do MVP ao sistema em produção: eu projeto, construo e cuido da evolução.</p>
+          <p class="profile-text" data-i18n="profile_text">Foco em código limpo, performance, experiência do usuário e experiência do desenvolvedor. Do MVP ao sistema em produção: eu projeto, construo e cuido da evolução.</p>
+          <ul class="profile-facts">
+            <li><span data-i18n="fact_remote_label">Atuação</span><strong data-i18n="fact_remote_value">Brasil · remoto</strong></li>
+            <li><span data-i18n="fact_lang_label">Idiomas</span><strong>PT-BR · EN</strong></li>
+            <li><span data-i18n="fact_reply_label">Resposta</span><strong data-i18n="fact_reply_value">Até 24h</strong></li>
+          </ul>
           <div class="profile-row">
             <a class="btn btn-primary btn-sm" href="#contato" data-i18n="profile_hire">Contratar</a>
             <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr?tab=repositories" target="_blank" rel="noopener" data-i18n="profile_code">Ver código</a>
@@ -611,7 +889,7 @@
       <div class="stack-grid">
         <div class="stack reveal"><svg viewBox="0 0 128 128" aria-hidden="true"><g fill="#61DAFB"><circle cx="64" cy="64" r="11.4"/><path d="M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.7 3.3-3.4 6.6-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2.1 2.3-4.2 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.2 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2.1-2.3 4.2-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2-2.3 0-4.6.1-6.9.2 2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2.1-2.2-4.2-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.5 6.4-2.1 1.6 5 3.6 10.3 6 15.6-2.4 5.3-4.5 10.5-6 15.5C15.3 75.6 7 69.6 7 64zm28.5 49.3c-4.1-2.4-5.5-9.8-3.8-20.3.3-2.1.8-4.3 1.4-6.6 5.2 1.2 10.7 2 16.5 2.5 3.4 4.8 6.9 9.1 10.4 13-7.4 7.3-14.9 12.3-21 12.3-1.3 0-2.5-.3-3.5-.9zM96.3 93c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm9-15.6c-2 .8-4.2 1.5-6.4 2.1-1.6-5-3.6-10.3-6-15.6 2.4-5.3 4.5-10.5 6-15.5 13.8 4 22.1 10 22.1 15.6 0 4.7-5.8 9.7-15.7 13.4z"/></g></svg><h3>React</h3><p data-i18n="stack_react">Interfaces rápidas, componentizadas e acessíveis — do landing page ao dashboard complexo.</p></div>
         <div class="stack reveal"><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#fff" d="M22.67 47h99.67v73.67H22.67z"/><path fill="#007acc" d="M1.5 63.91v62.5h125v-125H1.5zm100.73-5a15.56 15.56 0 017.82 4.5 20.58 20.58 0 013 4c0 .16-5.4 3.81-8.69 5.85-.12.08-.6-.44-1.13-1.23a7.09 7.09 0 00-5.87-3.53c-3.79-.26-6.23 1.73-6.21 5a4.58 4.58 0 00.54 2.34c.83 1.73 2.38 2.76 7.24 4.86 8.95 3.85 12.78 6.39 15.16 10 2.66 4 3.25 10.46 1.45 15.24-2 5.2-6.9 8.73-13.83 9.9a38.32 38.32 0 01-9.52-.1 23 23 0 01-12.72-6.63c-1.15-1.27-3.39-4.58-3.25-4.82a9.34 9.34 0 011.15-.73L82 101l3.59-2.08.75 1.11a16.78 16.78 0 004.74 4.54c4 2.1 9.46 1.81 12.16-.62a5.43 5.43 0 00.69-6.92c-1-1.39-3-2.56-8.59-5-6.45-2.78-9.23-4.5-11.77-7.24a16.48 16.48 0 01-3.43-6.25 25 25 0 01-.22-8c1.33-6.23 6-10.58 12.82-11.87a31.66 31.66 0 019.49.26zm-29.34 5.24v5.12H56.66v46.23H45.15V69.26H28.88v-5a49.19 49.19 0 01.12-5.17C29.08 59 39 59 51 59h21.83z"/></svg><h3>TypeScript</h3><p data-i18n="stack_ts">Código previsível e seguro, com menos bugs em produção e refactors sem medo.</p></div>
-        <div class="stack reveal"><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#5fa04e" d="M114.313 55.254a.26.26 0 00-.145.044l-2.346 1.37a.3.3 0 00-.142.26v2.74c0 .116.055.204.142.262l2.346 1.368a.262.262 0 00.29 0l2.342-1.368a.308.308 0 00.145-.263V56.93a.303.303 0 00-.145-.26l-2.343-1.371a.26.26 0 00-.144-.044zM63.22 71.638c-.427 0-.852.104-1.214.308l-11.549 6.727a2.457 2.457 0 00-1.214 2.124V94.22c0 .874.462 1.69 1.214 2.128l3.04 1.746c1.476.728 1.997.726 2.662.726 2.17 0 3.415-1.339 3.415-3.64V81.935a.356.356 0 00-.348-.351h-1.474a.356.356 0 00-.35.351v13.248c0 1.019-1.069 2.04-2.776 1.167l-3.155-1.835c-.116-.058-.175-.206-.175-.322V80.767c0-.116.059-.26.175-.319l11.545-6.697c.087-.058.233-.058.349 0l11.548 6.697c.115.059.172.174.172.32v13.424c0 .145-.057.264-.172.322l-11.548 6.727c-.087.058-.233.058-.349 0l-2.951-1.779c-.087-.058-.203-.087-.29-.029-.81.466-.952.527-1.734.789-.174.058-.463.173.115.493l3.85 2.302c.376.203.78.319 1.214.319.434 0 .867-.115 1.214-.26l11.549-6.727a2.463 2.463 0 001.214-2.128V80.797c0-.874-.462-1.687-1.214-2.124l-11.549-6.727a2.488 2.488 0 00-1.214-.308zm18.03 6.13a2.236 2.236 0 00-2.227 2.243 2.236 2.236 0 002.227 2.242c1.217 0 2.228-1.019 2.228-2.242a2.254 2.254 0 00-2.228-2.242zm-.03.379a1.86 1.86 0 011.883 1.864c0 1.02-.84 1.894-1.882 1.894-1.012 0-1.852-.846-1.852-1.894s.869-1.864 1.852-1.864zm-.809.611v2.562h.494v-1.016h.434c.174 0 .231.058.26.203 0 .03.086.67.086.786h.52c-.058-.116-.087-.466-.116-.67-.028-.32-.056-.553-.404-.582.174-.059.463-.146.463-.612 0-.67-.58-.67-.868-.67zm.435.408h.404c.146 0 .376 0 .376.349 0 .116-.056.351-.376.351h-.405zm-14.47 2.01c-3.3 0-5.268 1.398-5.268 3.757 0 2.534 1.968 3.23 5.123 3.551 3.79.379 4.08.933 4.08 1.69 0 1.31-1.044 1.864-3.475 1.864-3.068 0-3.733-.758-3.965-2.301 0-.175-.142-.29-.316-.29H61.05a.35.35 0 00-.346.349c0 1.98 1.041 4.31 6.107 4.31 3.645 0 5.758-1.458 5.758-4.02 0-2.505-1.68-3.174-5.238-3.64-3.59-.466-3.965-.728-3.965-1.572 0-.699.318-1.63 2.98-1.63 2.373 0 3.269.525 3.617 2.126a.34.34 0 00.319.26h1.533c.088 0 .175-.057.234-.115a.476.476 0 00.085-.263c-.231-2.795-2.053-4.077-5.758-4.077z"/><path fill="#333" d="M86.072 24.664a.71.71 0 00-.352.089.755.755 0 00-.375.638V44.32c0 .174-.09.35-.263.466a.549.549 0 01-.52 0l-3.066-1.775a1.486 1.486 0 00-1.478 0L67.75 50.146a1.48 1.48 0 00-.753 1.279v14.24c0 .524.29 1.02.753 1.282l12.27 7.135a1.486 1.486 0 001.477 0l12.269-7.135c.463-.262.753-.758.753-1.282V30.168c0-.553-.29-1.05-.753-1.311l-7.32-4.104a.836.836 0 00-.373-.089zM13.687 42.43c-.231 0-.462.084-.664.2L.753 49.739A1.493 1.493 0 000 51.047l.03 19.102c0 .263.143.525.375.642a.656.656 0 00.724 0l7.294-4.193c.463-.262.75-.758.75-1.282v-8.94c0-.524.29-1.02.754-1.282l3.096-1.805c.231-.146.493-.204.753-.204s.521.058.724.204l3.096 1.805c.463.262.753.758.753 1.282v8.94c0 .524.288 1.02.75 1.282l7.236 4.193a.704.704 0 00.753 0 .724.724 0 00.376-.642V51.047c0-.524-.29-1.02-.754-1.283L14.47 42.63a1.763 1.763 0 00-.664-.201zm100.667.21c-.253 0-.504.066-.736.198l-12.272 7.131c-.463.262-.75.758-.75 1.283v14.24c0 .524.287 1.02.75 1.282l12.184 6.987a1.43 1.43 0 001.447 0l7.38-4.133a.724.724 0 00.375-.642.724.724 0 00-.375-.64L110.03 61.21a.76.76 0 01-.375-.641v-4.456a.72.72 0 01.375-.64l3.85-2.214a.705.705 0 01.753 0l3.846 2.213a.762.762 0 01.378.641v3.495c0 .263.144.525.375.641a.704.704 0 00.754 0l7.291-4.28a1.46 1.46 0 00.724-1.283v-3.465c0-.524-.29-1.017-.724-1.28l-12.184-7.104a1.499 1.499 0 00-.738-.198zM80.757 53.274c.065 0 .131.015.19.045l4.194 2.446c.116.058.175.202.175.319v4.892c0 .146-.059.264-.175.322l-4.195 2.446a.431.431 0 01-.378 0l-4.195-2.446c-.116-.058-.175-.205-.175-.322v-4.892c0-.146.06-.261.175-.32l4.195-2.445a.425.425 0 01.19-.045z"/><path fill="url(#nodeA)" d="M47.982 42.893a1.484 1.484 0 00-1.476 0L34.322 49.97a1.456 1.456 0 00-.724 1.281v14.181c0 .525.29 1.02.724 1.282l12.184 7.076a1.484 1.484 0 001.476 0l12.183-7.076c.463-.262.724-.757.724-1.282V51.251c0-.524-.29-1.02-.724-1.281z"/><path fill="url(#nodeB)" d="m60.194 49.97-12.241-7.077a1.996 1.996 0 00-.376-.145L33.859 66.364c.116.146.26.262.405.35l12.242 7.076c.347.204.752.262 1.128.145l12.879-23.703a.905.905 0 00-.319-.262z"/><path fill="url(#nodeC)" d="M60.194 66.713c.348-.204.608-.553.724-.932l-13.4-23.063c-.346-.058-.723-.029-1.041.175L34.322 49.94l13.11 24.053c.173-.029.376-.087.55-.175z"/><defs><linearGradient id="nodeA" x1="34.513" x2="27.157" y1="15.535" y2="30.448" gradientTransform="translate(0 24.664) scale(1.51263)" gradientUnits="userSpaceOnUse"><stop stop-color="#3F873F"/><stop offset=".33" stop-color="#3F8B3D"/><stop offset=".637" stop-color="#3E9638"/><stop offset=".934" stop-color="#3DA92E"/><stop offset="1" stop-color="#3DAE2B"/></linearGradient><linearGradient id="nodeB" x1="30.009" x2="50.533" y1="23.359" y2="8.288" gradientTransform="translate(0 24.664) scale(1.51263)" gradientUnits="userSpaceOnUse"><stop offset=".138" stop-color="#3F873F"/><stop offset=".402" stop-color="#52A044"/><stop offset=".713" stop-color="#64B749"/><stop offset=".908" stop-color="#6ABF4B"/></linearGradient><linearGradient id="nodeC" x1="21.917" x2="40.555" y1="22.261" y2="22.261" gradientTransform="translate(0 24.664) scale(1.51263)" gradientUnits="userSpaceOnUse"><stop offset=".092" stop-color="#6ABF4B"/><stop offset=".287" stop-color="#64B749"/><stop offset=".598" stop-color="#52A044"/><stop offset=".862" stop-color="#3F873F"/></linearGradient></defs></svg><h3>Node.js</h3><p data-i18n="stack_node">APIs e automações performáticas, CLIs e workers que resolvem trabalho chato sozinhos.</p></div>
+        <div class="stack reveal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#5fa04e"><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></svg><h3>Node.js</h3><p data-i18n="stack_node">APIs e automações performáticas, CLIs e workers que resolvem trabalho chato sozinhos.</p></div>
         <div class="stack reveal"><svg class="stack-express" viewBox="0 0 128 128" aria-hidden="true"><path d="M126.67 98.44c-4.56 1.16-7.38.05-9.91-3.75-5.68-8.51-11.95-16.63-18-24.9-.78-1.07-1.59-2.12-2.6-3.45C89 76 81.85 85.2 75.14 94.77c-2.4 3.42-4.92 4.91-9.4 3.7l26.92-36.13L67.6 29.71c4.31-.84 7.29-.41 9.93 3.45 5.83 8.52 12.26 16.63 18.67 25.21 6.45-8.55 12.8-16.67 18.8-25.11 2.41-3.42 5-4.72 9.33-3.46-3.28 4.35-6.49 8.63-9.72 12.88-4.36 5.73-8.64 11.53-13.16 17.14-1.61 2-1.35 3.3.09 5.19C109.9 76 118.16 87.1 126.67 98.44zM1.33 61.74c.72-3.61 1.2-7.29 2.2-10.83 6-21.43 30.6-30.34 47.5-17.06C60.93 41.64 63.39 52.62 62.9 65H7.1c-.84 22.21 15.15 35.62 35.53 28.78 7.15-2.4 11.36-8 13.47-15 1.07-3.51 2.84-4.06 6.14-3.06-1.69 8.76-5.52 16.08-13.52 20.66-12 6.86-29.13 4.64-38.14-4.89C5.26 85.89 3 78.92 2 71.39c-.15-1.2-.46-2.38-.7-3.57q.03-3.04.03-6.08zm5.87-1.49h50.43c-.33-16.06-10.33-27.47-24-27.57-15-.12-25.78 11.02-26.43 27.57z"/></svg><h3>Express</h3><p data-i18n="stack_express">Criação de APIs REST com Express: autenticação, validação e boas práticas REST.</p></div>
         <div class="stack reveal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#4169E1"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg><h3>PostgreSQL</h3><p data-i18n="stack_pg">Schemas e modelagem com Prisma ORM, migrations e consultas otimizadas.</p></div>
         <div class="stack reveal"><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></svg><h3>JavaScript</h3><p data-i18n="stack_js">Base fluente no ecossistema web: do DOM ao async, do browser ao servidor.</p></div>
@@ -625,44 +903,72 @@
       <p class="kicker reveal" data-i18n="projects_kicker">Portfólio</p>
       <h2 class="title reveal" data-i18n="projects_title">Projetos que resolvem problemas reais</h2>
       <p class="sub reveal" data-i18n="projects_sub">Uma seleção de ferramentas e sistemas que criei para automatizar tarefas, organizar dados e acelerar fluxos de trabalho. Cada um nasceu de uma dor concreta — e entrega valor desde o primeiro uso.</p>
+      <div class="projects-featured">
+        <article class="card card-featured reveal">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+            <span class="card-badge">Hacklab Glina 2026 · Desafio 3</span>
+          </div>
+          <h3>Minudência</h3>
+          <p data-i18n="p_minudencia">Plataforma que transforma extratos de investimento em respostas claras — atribuição de fundo, dólar e taxas, assistente com citações e auditoria de 144/144 meses. Criada para o Hacklab Glina 2026 (Desafio 3).</p>
+          <div class="card-tags"><span class="mini">TypeScript</span><span class="mini">Fintech</span><span class="mini">AI</span><span class="mini">Audit</span></div>
+          <div class="card-foot">
+            <a class="btn btn-primary btn-sm" href="https://minudencia.emvoltadafogueira.xyz" target="_blank" rel="noopener" data-i18n="card_demo">Ver demo ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/minudencia" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a>
+          </div>
+        </article>
+        <article class="card card-featured reveal">
+          <div class="card-head">
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4.5 5.6 4.5 9S15 18.4 12 21c-3-2.6-4.5-5.6-4.5-9S9 5.6 12 3Z"/></svg></div>
+            <span class="card-badge">NASA Space Apps 2026</span>
+          </div>
+          <h3>Carcará Orbit</h3>
+          <p data-i18n="p_carcara">Painel e API de monitoramento de focos de calor com dados NASA FIRMS: mapa global, calendário, regiões, anomalias e exportação. Projeto do NASA Space Apps Challenge 2026.</p>
+          <div class="card-tags"><span class="mini">TypeScript</span><span class="mini">React</span><span class="mini">NestJS</span><span class="mini">Docker</span></div>
+          <div class="card-foot">
+            <a class="btn btn-primary btn-sm" href="https://github.com/carcara-orbit-fortaleza/carcara-orbit" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a>
+          </div>
+        </article>
+      </div>
+      <div class="group-head reveal" data-i18n="projects_more_title">Mais projetos</div>
       <div class="projects">
         <article class="card reveal">
-          <div class="card-icon">🎬</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></div>
           <h3>Clipfy</h3>
           <p data-i18n="p_clipfy">Junte seus videoclipes em segundos. O Clipfy concatena vídeos de forma simples e direta — perfeito para criadores que querem montar conteúdo sem fricção, sem editor pesado e sem perder tempo.</p>
           <div class="card-tags"><span class="mini">TypeScript</span><span class="mini">Node.js</span><span class="mini">Media</span></div>
           <div class="card-foot"><a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/clipfy" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a></div>
         </article>
         <article class="card reveal">
-          <div class="card-icon">🔐</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.9 7.8 7 10 4.1-2.2 7-5.6 7-10V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.4-3.6"/></svg></div>
           <h3>UserRegister</h3>
           <p data-i18n="p_userregister">Sistema completo de login e cadastro: a base sólida que todo produto precisa. Autenticação, registro e organização de usuários com TypeScript — pronta para evoluir para qualquer SaaS ou app.</p>
           <div class="card-tags"><span class="mini">TypeScript</span><span class="mini">Auth</span><span class="mini">Fullstack</span></div>
           <div class="card-foot"><a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/UserRegister" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a></div>
         </article>
         <article class="card reveal">
-          <div class="card-icon">📸</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.2"/></svg></div>
           <h3>OpenScreenshotter</h3>
           <p data-i18n="p_screenshotter">Capture, documente, compartilhe. Uma ferramenta open-source para screenshots rápidas do seu fluxo de trabalho — ideal para QA, documentação e times que vivem de evidência visual.</p>
           <div class="card-tags"><span class="mini">TypeScript</span><span class="mini">Open Source</span><span class="mini">Tooling</span></div>
           <div class="card-foot"><a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/openscreenshotter" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a></div>
         </article>
         <article class="card reveal">
-          <div class="card-icon">📊</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg></div>
           <h3>CSV → XLSX Converter</h3>
           <p data-i18n="p_csv">Diga adeus à conversão manual de planilhas. Converta CSV em XLSX com um comando — rápido, confiável e perfeito para rotinas financeiras, relatórios e importações em massa.</p>
           <div class="card-tags"><span class="mini">TypeScript</span><span class="mini">Automation</span><span class="mini">Data</span></div>
           <div class="card-foot"><a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/simple-csv-to-xlsx-converter" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a></div>
         </article>
         <article class="card reveal">
-          <div class="card-icon">🏦</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
           <h3>Gerador TXT Serasa</h3>
           <p data-i18n="p_serasa">Integração financeira sem dor de cabeça: gera arquivos TXT no layout exigido para importação no Serasa. Precisão de formato, menos retrabalho e conformidade garantida.</p>
           <div class="card-tags"><span class="mini">TypeScript</span><span class="mini">Finance</span><span class="mini">Integration</span></div>
           <div class="card-foot"><a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/gerador-txt-import-serasa" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a></div>
         </article>
         <article class="card reveal">
-          <div class="card-icon">🏃</div>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4.5 14 2.5-7H21"/></svg></div>
           <h3>Open Run</h3>
           <p data-i18n="p_openrun">Registre caminhadas e corridas com privacidade total: um app Android local-first, sem conta e sem nuvem. GPS em tempo real, histórico, splits por quilômetro e exportação em GPX, FIT, PDF e Excel.</p>
           <div class="card-tags"><span class="mini">Java</span><span class="mini">Android</span><span class="mini">Local-first</span></div>
@@ -678,11 +984,17 @@
     <section class="block wrap" id="certificados" aria-labelledby="certs-title">
       <p class="kicker reveal" data-i18n="certs_kicker">Credenciais</p>
       <h2 class="title reveal" id="certs-title" data-i18n="certs_title">Certificados e conquistas</h2>
-      <p class="sub reveal" data-i18n="certs_sub">Hackathons, workshops e formações que fazem parte da minha trajetória. Clique em qualquer cartão para abrir o certificado original em PDF.</p>
+      <p class="sub reveal" data-i18n="certs_sub">Hackathons, workshops e formações que fazem parte da minha trajetória. Clique em um certificado para ampliar e ver os detalhes, ou abra o PDF original.</p>
+      <div class="cert-filters reveal" role="group" aria-label="Filtrar certificados" data-i18n-aria-label="cert_filter_label">
+        <button type="button" class="filter-btn active" data-cert-filter="all" aria-pressed="true"><span data-i18n="cert_filter_all">Todos</span> <b>8</b></button>
+        <button type="button" class="filter-btn" data-cert-filter="competition" aria-pressed="false"><span data-i18n="cert_filter_comp">Competições</span> <b>3</b></button>
+        <button type="button" class="filter-btn" data-cert-filter="learning" aria-pressed="false"><span data-i18n="cert_filter_learn">Cursos</span> <b>5</b></button>
+      </div>
       <div class="certs">
-        <article class="cert-card reveal">
-          <a class="cert-thumb" href="assets/certificates/hacklab-glina-2026-semifinalista.pdf" target="_blank" rel="noopener" aria-label="PDF · Hacklab Glina 2026 — Semifinalista">
-            <img src="assets/certificates/previews/hacklab-glina-2026-semifinalista.webp" alt="Certificado de semifinalista do Hacklab Glina 2026" width="840" height="595" loading="lazy" decoding="async" />
+        <article class="cert-card reveal" data-category="competition">
+          <a class="cert-thumb" href="assets/certificates/hacklab-glina-2026-semifinalista.pdf" target="_blank" rel="noopener" data-cert-open aria-label="Ver certificado · Hacklab Glina 2026 — Semifinalista">
+            <img src="assets/certificates/previews/hacklab-glina-2026-semifinalista.webp" alt="Certificado de semifinalista do Hacklab Glina 2026" width="1200" height="849" loading="lazy" decoding="async" />
+            <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="cert_zoom">Ampliar</span></span>
           </a>
           <div class="cert-body">
             <div class="cert-top">
@@ -695,16 +1007,17 @@
             <p class="cert-desc" data-i18n="cert_hacklab_d">Semifinalista do Hacklab Glina 2026 com a equipe Minudência, reconhecido pela criatividade e dedicação para tornar finanças internacionais mais claras, acessíveis e seguras.</p>
             <div class="cert-tags"><span class="mini">Hackathon</span><span class="mini">Fintech</span><span class="mini">Minudência</span></div>
             <div class="cert-foot">
-              <a class="btn btn-primary btn-sm" href="assets/certificates/hacklab-glina-2026-semifinalista.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/minudencia" target="_blank" rel="noopener" data-i18n="cert_project">Ver projeto ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://minudencia.emvoltadafogueira.xyz" target="_blank" rel="noopener" data-i18n="cert_demo">Ver demo ↗</a>
+              <a class="btn btn-primary btn-sm" href="assets/certificates/hacklab-glina-2026-semifinalista.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/minudencia" target="_blank" rel="noopener" data-i18n="cert_project">Projeto ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://minudencia.emvoltadafogueira.xyz" target="_blank" rel="noopener" data-i18n="cert_demo">Demo ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="cert-card reveal">
-          <a class="cert-thumb" href="assets/certificates/nasa-space-apps-challenge-2026.pdf" target="_blank" rel="noopener" aria-label="PDF · NASA Space Apps Challenge 2026">
-            <img src="assets/certificates/previews/nasa-space-apps-challenge-2026.webp" alt="Certificado Galactic Problem Solver da NASA Space Apps Challenge 2026" width="840" height="594" loading="lazy" decoding="async" />
+        <article class="cert-card reveal" data-category="competition">
+          <a class="cert-thumb" href="assets/certificates/nasa-space-apps-challenge-2026.pdf" target="_blank" rel="noopener" data-cert-open aria-label="Ver certificado · NASA Space Apps Challenge 2026">
+            <img src="assets/certificates/previews/nasa-space-apps-challenge-2026.webp" alt="Certificado Galactic Problem Solver da NASA Space Apps Challenge 2026" width="1200" height="849" loading="lazy" decoding="async" />
+            <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="cert_zoom">Ampliar</span></span>
           </a>
           <div class="cert-body">
             <div class="cert-top">
@@ -717,15 +1030,16 @@
             <p class="cert-desc" data-i18n="cert_nasa_d">Certificado Galactic Problem Solver pela participação de destaque no desafio de 14 e 15 de novembro de 2026, com o projeto Carcará Orbit, painel e API de monitoramento de focos de calor.</p>
             <div class="cert-tags"><span class="mini">Hackathon</span><span class="mini">NASA</span><span class="mini">Earth data</span></div>
             <div class="cert-foot">
-              <a class="btn btn-primary btn-sm" href="assets/certificates/nasa-space-apps-challenge-2026.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/carcara-orbit-fortaleza/carcara-orbit" target="_blank" rel="noopener" data-i18n="cert_project">Ver projeto ↗</a>
+              <a class="btn btn-primary btn-sm" href="assets/certificates/nasa-space-apps-challenge-2026.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/carcara-orbit-fortaleza/carcara-orbit" target="_blank" rel="noopener" data-i18n="cert_project">Projeto ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="cert-card reveal">
-          <a class="cert-thumb" href="assets/certificates/codace-ctf-2026.pdf" target="_blank" rel="noopener" aria-label="PDF · CODA.CE — Capture The Flag 1ª Edição">
-            <img src="assets/certificates/previews/codace-ctf-2026.webp" alt="Certificado de participação no CTF CODA.CE 2026" width="840" height="594" loading="lazy" decoding="async" />
+        <article class="cert-card reveal" data-category="competition">
+          <a class="cert-thumb" href="assets/certificates/codace-ctf-2026.pdf" target="_blank" rel="noopener" data-cert-open aria-label="Ver certificado · CODA.CE — Capture The Flag 1ª Edição">
+            <img src="assets/certificates/previews/codace-ctf-2026.webp" alt="Certificado de participação no CTF CODA.CE 2026" width="1200" height="849" loading="lazy" decoding="async" />
+            <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="cert_zoom">Ampliar</span></span>
           </a>
           <div class="cert-body">
             <div class="cert-top">
@@ -738,14 +1052,15 @@
             <p class="cert-desc" data-i18n="cert_codace_d">Participação na primeira edição do CTF promovido pela LASEC e CODA.CE, com 8 horas de carga horária.</p>
             <div class="cert-tags"><span class="mini">CTF</span><span class="mini">Security</span><span class="mini">8h</span></div>
             <div class="cert-foot">
-              <a class="btn btn-primary btn-sm" href="assets/certificates/codace-ctf-2026.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+              <a class="btn btn-primary btn-sm" href="assets/certificates/codace-ctf-2026.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="cert-card reveal">
-          <a class="cert-thumb" href="assets/certificates/nlw-agents-2025.pdf" target="_blank" rel="noopener" aria-label="PDF · NLW Agents 2025 — Rocketseat">
-            <img src="assets/certificates/previews/nlw-agents-2025.webp" alt="Certificado do NLW Agents 2025 da Rocketseat" width="840" height="594" loading="lazy" decoding="async" />
+        <article class="cert-card reveal" data-category="learning">
+          <a class="cert-thumb" href="assets/certificates/nlw-agents-2025.pdf" target="_blank" rel="noopener" data-cert-open aria-label="Ver certificado · NLW Agents 2025 — Rocketseat">
+            <img src="assets/certificates/previews/nlw-agents-2025.webp" alt="Certificado do NLW Agents 2025 da Rocketseat" width="1200" height="849" loading="lazy" decoding="async" />
+            <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="cert_zoom">Ampliar</span></span>
           </a>
           <div class="cert-body">
             <div class="cert-top">
@@ -758,15 +1073,16 @@
             <p class="cert-desc" data-i18n="cert_nlw_d">Participação no NLW Agents — Avançado (07–12/07/2025), construindo uma aplicação full-stack com Node.js, Fastify, Docker, PostgreSQL com Drizzle ORM, React, Vite, Tailwind CSS e IA com Gemini.</p>
             <div class="cert-tags"><span class="mini">Rocketseat</span><span class="mini">Fullstack</span><span class="mini">AI</span><span class="mini">5h</span></div>
             <div class="cert-foot">
-              <a class="btn btn-primary btn-sm" href="assets/certificates/nlw-agents-2025.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/nlw-agents" target="_blank" rel="noopener" data-i18n="cert_project">Ver projeto ↗</a>
+              <a class="btn btn-primary btn-sm" href="assets/certificates/nlw-agents-2025.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/nlw-agents" target="_blank" rel="noopener" data-i18n="cert_project">Projeto ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="cert-card reveal">
-          <a class="cert-thumb" href="assets/certificates/frontend-day-2023.pdf" target="_blank" rel="noopener" aria-label="PDF · Frontend Day 2023">
-            <img src="assets/certificates/previews/frontend-day-2023.webp" alt="Certificado do Frontend Day 2023" width="840" height="594" loading="lazy" decoding="async" />
+        <article class="cert-card reveal" data-category="learning">
+          <a class="cert-thumb" href="assets/certificates/frontend-day-2023.pdf" target="_blank" rel="noopener" data-cert-open aria-label="Ver certificado · Frontend Day 2023">
+            <img src="assets/certificates/previews/frontend-day-2023.webp" alt="Certificado do Frontend Day 2023" width="1200" height="849" loading="lazy" decoding="async" />
+            <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="cert_zoom">Ampliar</span></span>
           </a>
           <div class="cert-body">
             <div class="cert-top">
@@ -779,14 +1095,15 @@
             <p class="cert-desc" data-i18n="cert_frontendday_d">Participação no Frontend Day 2023, evento da comunidade Front End CE com 8 horas de conteúdo sobre desenvolvimento front-end.</p>
             <div class="cert-tags"><span class="mini">Frontend</span><span class="mini">Event</span><span class="mini">8h</span></div>
             <div class="cert-foot">
-              <a class="btn btn-primary btn-sm" href="assets/certificates/frontend-day-2023.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+              <a class="btn btn-primary btn-sm" href="assets/certificates/frontend-day-2023.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="cert-card reveal">
-          <a class="cert-thumb" href="assets/certificates/typescript-speedrun-2023.pdf" target="_blank" rel="noopener" aria-label="PDF · Workshop TypeScript SpeedRun 2023">
-            <img src="assets/certificates/previews/typescript-speedrun-2023.webp" alt="Certificado do workshop TypeScript SpeedRun 2023" width="840" height="595" loading="lazy" decoding="async" />
+        <article class="cert-card reveal" data-category="learning">
+          <a class="cert-thumb" href="assets/certificates/typescript-speedrun-2023.pdf" target="_blank" rel="noopener" data-cert-open aria-label="Ver certificado · Workshop TypeScript SpeedRun 2023">
+            <img src="assets/certificates/previews/typescript-speedrun-2023.webp" alt="Certificado do workshop TypeScript SpeedRun 2023" width="1200" height="849" loading="lazy" decoding="async" />
+            <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="cert_zoom">Ampliar</span></span>
           </a>
           <div class="cert-body">
             <div class="cert-top">
@@ -799,14 +1116,15 @@
             <p class="cert-desc" data-i18n="cert_speedrun_d">Workshop “TypeScript SpeedRun: aprendendo TypeScript com desafios do mundo real”, ministrado por Abraão Alves, com 4 horas de carga horária.</p>
             <div class="cert-tags"><span class="mini">Workshop</span><span class="mini">TypeScript</span><span class="mini">4h</span></div>
             <div class="cert-foot">
-              <a class="btn btn-primary btn-sm" href="assets/certificates/typescript-speedrun-2023.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+              <a class="btn btn-primary btn-sm" href="assets/certificates/typescript-speedrun-2023.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="cert-card reveal">
-          <a class="cert-thumb" href="assets/certificates/hacker-investigador-2022.pdf" target="_blank" rel="noopener" aria-label="PDF · Mini-treinamento Hacker Investigador 2022">
-            <img src="assets/certificates/previews/hacker-investigador-2022.webp" alt="Certificado do mini-treinamento Hacker Investigador 2022" width="840" height="594" loading="lazy" decoding="async" />
+        <article class="cert-card reveal" data-category="learning">
+          <a class="cert-thumb" href="assets/certificates/hacker-investigador-2022.pdf" target="_blank" rel="noopener" data-cert-open aria-label="Ver certificado · Mini-treinamento Hacker Investigador 2022">
+            <img src="assets/certificates/previews/hacker-investigador-2022.webp" alt="Certificado do mini-treinamento Hacker Investigador 2022" width="1200" height="849" loading="lazy" decoding="async" />
+            <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="cert_zoom">Ampliar</span></span>
           </a>
           <div class="cert-body">
             <div class="cert-top">
@@ -819,14 +1137,15 @@
             <p class="cert-desc" data-i18n="cert_hacker_d">Treinamento intensivo com fundamentos de investigação digital e OSINT, com 4 horas de carga horária.</p>
             <div class="cert-tags"><span class="mini">OSINT</span><span class="mini">Security</span><span class="mini">4h</span></div>
             <div class="cert-foot">
-              <a class="btn btn-primary btn-sm" href="assets/certificates/hacker-investigador-2022.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
+              <a class="btn btn-primary btn-sm" href="assets/certificates/hacker-investigador-2022.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="cert-card reveal">
-          <a class="cert-thumb" href="assets/certificates/semana-omnistack-11-2020.pdf" target="_blank" rel="noopener" aria-label="PDF · Semana OmniStack 11 — Rocketseat">
-            <img src="assets/certificates/previews/semana-omnistack-11-2020.webp" alt="Certificado da Semana OmniStack 11 da Rocketseat" width="840" height="595" loading="lazy" decoding="async" />
+        <article class="cert-card reveal" data-category="learning">
+          <a class="cert-thumb" href="assets/certificates/semana-omnistack-11-2020.pdf" target="_blank" rel="noopener" data-cert-open aria-label="Ver certificado · Semana OmniStack 11 — Rocketseat">
+            <img src="assets/certificates/previews/semana-omnistack-11-2020.webp" alt="Certificado da Semana OmniStack 11 da Rocketseat" width="1200" height="850" loading="lazy" decoding="async" />
+            <span class="cert-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span data-i18n="cert_zoom">Ampliar</span></span>
           </a>
           <div class="cert-body">
             <div class="cert-top">
@@ -839,8 +1158,8 @@
             <p class="cert-desc" data-i18n="cert_omni_d">Conclusão da Semana OmniStack 11 em 29/03/2020, com 10 horas de carga horária em Node.js, ReactJS e React Native e desenvolvimento do projeto Be The Hero.</p>
             <div class="cert-tags"><span class="mini">Rocketseat</span><span class="mini">Node.js</span><span class="mini">React</span><span class="mini">10h</span></div>
             <div class="cert-foot">
-              <a class="btn btn-primary btn-sm" href="assets/certificates/semana-omnistack-11-2020.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver certificado (PDF) ↗</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/semanaomnistack11-be-the-hero" target="_blank" rel="noopener" data-i18n="cert_project">Ver projeto ↗</a>
+              <a class="btn btn-primary btn-sm" href="assets/certificates/semana-omnistack-11-2020.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ClaudioBzrr/semanaomnistack11-be-the-hero" target="_blank" rel="noopener" data-i18n="cert_project">Projeto ↗</a>
             </div>
           </div>
         </article>
@@ -930,9 +1249,9 @@
           </div>
         </div>
         <address class="contact-side" style="font-style:normal">
-          <a class="contact-line" href="https://github.com/ClaudioBzrr" target="_blank" rel="me noopener"><span class="contact-ico">🐙</span><div><b>GitHub</b><span>github.com/ClaudioBzrr</span></div></a>
-          <a class="contact-line" href="https://github.com/ClaudioBzrr/portfolio" target="_blank" rel="noopener"><span class="contact-ico">💼</span><div><b data-i18n="contact_portfolio">Portfólio</b><span data-i18n="contact_portfolio_d">Este site — feito com carinho</span></div></a>
-          <div class="contact-line"><span class="contact-ico">⚡</span><div><b data-i18n="contact_reply">Resposta rápida</b><span data-i18n="contact_reply_d">Costumo responder em até 24h</span></div></div>
+          <a class="contact-line" href="https://github.com/ClaudioBzrr" target="_blank" rel="me noopener"><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.1-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6.1a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 3.9 5.6 4.2 5.6 4.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.2 10.8c0 4.7 2.7 5.8 5.5 6.1-.4.4-.6.9-.6 1.5V22"/></svg></span><div><b>GitHub</b><span>github.com/ClaudioBzrr</span></div></a>
+          <a class="contact-line" href="https://github.com/ClaudioBzrr/portfolio" target="_blank" rel="noopener"><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></span><div><b data-i18n="contact_portfolio">Portfólio</b><span data-i18n="contact_portfolio_d">Este site — feito com carinho</span></div></a>
+          <div class="contact-line"><span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/></svg></span><div><b data-i18n="contact_reply">Resposta rápida</b><span data-i18n="contact_reply_d">Costumo responder em até 24h</span></div></div>
         </address>
       </div>
     </section>
@@ -944,6 +1263,34 @@
       <span><a href="#top" style="text-decoration:none" data-i18n="foot_top">Voltar ao topo ↑</a></span>
     </div>
   </footer>
+
+  <dialog class="cert-modal" id="certModal" aria-labelledby="certModalTitle">
+    <div class="cert-modal-panel">
+      <button type="button" class="cert-modal-close" id="certModalClose" data-i18n-aria-label="cert_close" aria-label="Fechar">✕</button>
+      <div class="cert-modal-media">
+        <img id="certModalImg" src="" alt="" width="1200" height="849" decoding="async" />
+      </div>
+      <div class="cert-modal-body">
+        <div class="cert-modal-head">
+          <span class="cert-year" id="certModalYear"></span>
+          <h3 id="certModalTitle"></h3>
+          <p class="cert-modal-org" id="certModalOrg"></p>
+        </div>
+        <p class="cert-modal-desc" id="certModalDesc"></p>
+        <div class="cert-modal-tags" id="certModalTags"></div>
+        <div class="cert-modal-actions">
+          <a class="btn btn-primary btn-sm" id="certModalPdf" href="#" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
+          <a class="btn btn-ghost btn-sm" id="certModalProject" href="#" target="_blank" rel="noopener" data-i18n="cert_project" hidden>Projeto ↗</a>
+          <a class="btn btn-ghost btn-sm" id="certModalDemo" href="#" target="_blank" rel="noopener" data-i18n="cert_demo" hidden>Demo ↗</a>
+        </div>
+        <div class="cert-modal-nav">
+          <button type="button" id="certPrev"><span data-i18n="cert_prev">← Anterior</span></button>
+          <span class="cert-modal-count" id="certCounter">1 / 8</span>
+          <button type="button" id="certNext"><span data-i18n="cert_next">Próximo →</span></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     const I18N = {
@@ -977,10 +1324,12 @@
         hero_title_2: "software rápido e confiável.",
         hero_lede: "Olá, sou o Claudio Bezerra — desenvolvedor fullstack com mais de 6 anos de experiência em React, Node.js, TypeScript, Express e PostgreSQL. Crio aplicações, automações e ferramentas que economizam tempo, reduzem erros e geram resultado de verdade.",
         hero_cta_projects: "Ver projetos ↓", hero_cta_github: "GitHub ↗", hero_cta_contact: "Falar comigo",
-        stat_years: "anos programando", stat_repos: "repositórios públicos", stat_stack: "stack: front + back",
+        stat_years: "anos programando", stat_repos: "repositórios públicos", stat_certs: "certificados", stat_stack: "stack: front + back",
         profile_role: "Fullstack · React · Node · TypeScript",
         profile_text: "Foco em código limpo, performance, experiência do usuário e experiência do desenvolvedor. Do MVP ao sistema em produção: eu projeto, construo e cuido da evolução.",
         profile_hire: "Contratar", profile_code: "Ver código",
+        fact_remote_label: "Atuação", fact_remote_value: "Brasil · remoto",
+        fact_lang_label: "Idiomas", fact_reply_label: "Resposta", fact_reply_value: "Até 24h",
         stack_title: "Tecnologias que domino de ponta a ponta",
         stack_sub: "Do pixel da interface à query do banco: um ecossistema moderno, tipado e pronto para escalar.",
         stack_react: "Interfaces rápidas, componentizadas e acessíveis — do landing page ao dashboard complexo.",
@@ -994,6 +1343,8 @@
         projects_kicker: "Portfólio",
         projects_title: "Projetos que resolvem problemas reais",
         projects_sub: "Uma seleção de ferramentas e sistemas que criei para automatizar tarefas, organizar dados e acelerar fluxos de trabalho. Cada um nasceu de uma dor concreta — e entrega valor desde o primeiro uso.",
+        p_minudencia: "Plataforma que transforma extratos de investimento em respostas claras — atribuição de fundo, dólar e taxas, assistente com citações e auditoria de 144/144 meses. Criada para o Hacklab Glina 2026 (Desafio 3).",
+        p_carcara: "Painel e API de monitoramento de focos de calor com dados NASA FIRMS: mapa global, calendário, regiões, anomalias e exportação. Projeto do NASA Space Apps Challenge 2026.",
         p_clipfy: "Junte seus videoclipes em segundos. O Clipfy concatena vídeos de forma simples e direta — perfeito para criadores que querem montar conteúdo sem fricção, sem editor pesado e sem perder tempo.",
         p_userregister: "Sistema completo de login e cadastro: a base sólida que todo produto precisa. Autenticação, registro e organização de usuários com TypeScript — pronta para evoluir para qualquer SaaS ou app.",
         p_screenshotter: "Capture, documente, compartilhe. Uma ferramenta open-source para screenshots rápidas do seu fluxo de trabalho — ideal para QA, documentação e times que vivem de evidência visual.",
@@ -1001,13 +1352,23 @@
         p_serasa: "Integração financeira sem dor de cabeça: gera arquivos TXT no layout exigido para importação no Serasa. Precisão de formato, menos retrabalho e conformidade garantida.",
         p_openrun: "Registre caminhadas e corridas com privacidade total: um app Android local-first, sem conta e sem nuvem. GPS em tempo real, histórico, splits por quilômetro e exportação em GPX, FIT, PDF e Excel.",
         card_code: "Ver código ↗",
+        card_demo: "Ver demo ↗",
         projects_more: "Explorar todos os repositórios no GitHub ↗",
+        projects_more_title: "Mais projetos",
         certs_kicker: "Credenciais",
         certs_title: "Certificados e conquistas",
-        certs_sub: "Hackathons, workshops e formações que fazem parte da minha trajetória. Clique em qualquer cartão para abrir o certificado original em PDF.",
-        cert_view: "Ver certificado (PDF) ↗",
-        cert_project: "Ver projeto ↗",
-        cert_demo: "Ver demo ↗",
+        certs_sub: "Hackathons, workshops e formações que fazem parte da minha trajetória. Clique em um certificado para ampliar e ver os detalhes, ou abra o PDF original.",
+        cert_filter_label: "Filtrar certificados",
+        cert_filter_all: "Todos",
+        cert_filter_comp: "Competições",
+        cert_filter_learn: "Cursos",
+        cert_zoom: "Ampliar",
+        cert_close: "Fechar",
+        cert_prev: "← Anterior",
+        cert_next: "Próximo →",
+        cert_view: "Ver PDF ↗",
+        cert_project: "Projeto ↗",
+        cert_demo: "Demo ↗",
         cert_hacklab_t: "Hacklab Glina 2026 — Semifinalista",
         cert_hacklab_d: "Semifinalista do Hacklab Glina 2026 com a equipe Minudência, reconhecido pela criatividade e dedicação para tornar finanças internacionais mais claras, acessíveis e seguras.",
         cert_nasa_t: "NASA Space Apps Challenge 2026",
@@ -1077,10 +1438,12 @@
         hero_title_2: "fast, reliable software.",
         hero_lede: "Hi, I'm Claudio Bezerra — a fullstack developer with 6+ years of experience in React, Node.js, TypeScript, Express and PostgreSQL. I build apps, automations and tools that save time, cut errors and deliver real results.",
         hero_cta_projects: "View projects ↓", hero_cta_github: "GitHub ↗", hero_cta_contact: "Talk to me",
-        stat_years: "years coding", stat_repos: "public repositories", stat_stack: "stack: front + back",
+        stat_years: "years coding", stat_repos: "public repositories", stat_certs: "certificates", stat_stack: "stack: front + back",
         profile_role: "Fullstack · React · Node · TypeScript",
         profile_text: "Focused on clean code, performance, user experience and developer experience. From MVP to production: I design, build and keep it evolving.",
         profile_hire: "Hire me", profile_code: "View code",
+        fact_remote_label: "Based in", fact_remote_value: "Brazil · remote",
+        fact_lang_label: "Languages", fact_reply_label: "Reply time", fact_reply_value: "Within 24h",
         stack_title: "Technologies I master end to end",
         stack_sub: "From UI pixels to database queries: a modern, typed ecosystem ready to scale.",
         stack_react: "Fast, component-based, accessible interfaces — from landing pages to complex dashboards.",
@@ -1094,6 +1457,8 @@
         projects_kicker: "Portfolio",
         projects_title: "Projects that solve real problems",
         projects_sub: "A curated set of tools and systems I built to automate tasks, organize data and speed up workflows. Each one started from a concrete pain — and delivers value from the very first use.",
+        p_minudencia: "A platform that turns investment statements into clear answers — fund, dollar and fee attribution, a citation-backed assistant and a 144/144 month audit. Built for Hacklab Glina 2026 (Challenge 3).",
+        p_carcara: "Heat hotspot monitoring dashboard and API powered by NASA FIRMS data: global map, calendar, regions, anomalies and export. Built for NASA Space Apps Challenge 2026.",
         p_clipfy: "Join your video clips in seconds. Clipfy concatenates videos simply and directly — perfect for creators who want to ship content without friction, heavy editors or wasted time.",
         p_userregister: "A complete login & signup system: the solid foundation every product needs. Auth, registration and user management in TypeScript — ready to grow into any SaaS or app.",
         p_screenshotter: "Capture, document, share. An open-source tool for quick screenshots of your workflow — ideal for QA, docs and teams that run on visual evidence.",
@@ -1101,13 +1466,23 @@
         p_serasa: "Painless financial integration: generates TXT files in the exact layout required for Serasa imports. Format precision, less rework, guaranteed compliance.",
         p_openrun: "Record walks and runs with total privacy: a local-first Android app with no account and no cloud. Live GPS, history, kilometre splits and export to GPX, FIT, PDF and Excel.",
         card_code: "View code ↗",
+        card_demo: "Live demo ↗",
         projects_more: "Explore all repositories on GitHub ↗",
+        projects_more_title: "More projects",
         certs_kicker: "Credentials",
         certs_title: "Certificates & achievements",
-        certs_sub: "Hackathons, workshops and training programs that are part of my journey. Click any card to open the original PDF certificate.",
-        cert_view: "View certificate (PDF) ↗",
-        cert_project: "View project ↗",
-        cert_demo: "Live demo ↗",
+        certs_sub: "Hackathons, workshops and training programs that are part of my journey. Click a certificate to zoom in and see the details, or open the original PDF.",
+        cert_filter_label: "Filter certificates",
+        cert_filter_all: "All",
+        cert_filter_comp: "Competitions",
+        cert_filter_learn: "Courses",
+        cert_zoom: "Zoom",
+        cert_close: "Close",
+        cert_prev: "← Previous",
+        cert_next: "Next →",
+        cert_view: "View PDF ↗",
+        cert_project: "Project ↗",
+        cert_demo: "Demo ↗",
         cert_hacklab_t: "Hacklab Glina 2026 — Semifinalist",
         cert_hacklab_d: "Semifinalist at Hacklab Glina 2026 with team Minudência, recognized for creativity and dedication to making international finance clearer, more accessible and safer.",
         cert_nasa_t: "NASA Space Apps Challenge 2026",
@@ -1177,6 +1552,10 @@
           el.innerHTML = dict[key];
         }
       });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-aria-label");
+        if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+      });
       btnPt.classList.toggle("active", lang === "pt-BR");
       btnEn.classList.toggle("active", lang === "en-US");
       if (persist !== false) { try { localStorage.setItem("portfolio-lang", lang); } catch (e) {} }
@@ -1203,11 +1582,102 @@
       setLang(nav.startsWith("en") ? "en-US" : "pt-BR");
     })();
 
+    // Certificate filters + viewer
+    const certCards = Array.from(document.querySelectorAll(".cert-card"));
+    const certFilterBtns = Array.from(document.querySelectorAll("[data-cert-filter]"));
+    certFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-cert-filter");
+        certFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        certCards.forEach((card) => {
+          card.hidden = filter !== "all" && card.getAttribute("data-category") !== filter;
+        });
+      });
+    });
+
+    const certModal = document.getElementById("certModal");
+    if (certModal && typeof certModal.showModal === "function") {
+      const certModalImg = document.getElementById("certModalImg");
+      const certModalYear = document.getElementById("certModalYear");
+      const certModalTitle = document.getElementById("certModalTitle");
+      const certModalOrg = document.getElementById("certModalOrg");
+      const certModalDesc = document.getElementById("certModalDesc");
+      const certModalTags = document.getElementById("certModalTags");
+      const certModalPdf = document.getElementById("certModalPdf");
+      const certModalProject = document.getElementById("certModalProject");
+      const certModalDemo = document.getElementById("certModalDemo");
+      const certCounter = document.getElementById("certCounter");
+      const certPrev = document.getElementById("certPrev");
+      const certNext = document.getElementById("certNext");
+      let visibleCards = certCards.slice();
+      let certIndex = 0;
+
+      function renderCert() {
+        const card = visibleCards[certIndex];
+        if (!card) return;
+        const thumb = card.querySelector(".cert-thumb");
+        const img = card.querySelector(".cert-thumb img");
+        certModalImg.src = img.currentSrc || img.src;
+        certModalImg.alt = img.alt;
+        certModalYear.textContent = card.querySelector(".cert-year").textContent;
+        certModalTitle.textContent = card.querySelector("h3").textContent;
+        certModalOrg.textContent = card.querySelector(".cert-org").textContent;
+        certModalDesc.textContent = card.querySelector(".cert-desc").textContent;
+        certModalTags.innerHTML = card.querySelector(".cert-tags").innerHTML;
+        certModalPdf.href = thumb.getAttribute("href");
+        const proj = card.querySelector('[data-i18n="cert_project"]');
+        const demo = card.querySelector('[data-i18n="cert_demo"]');
+        certModalProject.hidden = !proj;
+        if (proj) certModalProject.href = proj.getAttribute("href");
+        certModalDemo.hidden = !demo;
+        if (demo) certModalDemo.href = demo.getAttribute("href");
+        certCounter.textContent = (certIndex + 1) + " / " + visibleCards.length;
+        certPrev.disabled = visibleCards.length < 2;
+        certNext.disabled = visibleCards.length < 2;
+      }
+      function stepCert(delta) {
+        if (visibleCards.length < 2) return;
+        certIndex = (certIndex + delta + visibleCards.length) % visibleCards.length;
+        renderCert();
+      }
+      function openCert(card) {
+        visibleCards = certCards.filter((c) => !c.hidden);
+        certIndex = Math.max(0, visibleCards.indexOf(card));
+        renderCert();
+        certModal.showModal();
+        document.body.classList.add("modal-open");
+      }
+      document.querySelectorAll("[data-cert-open]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const card = link.closest(".cert-card");
+          if (!card) return;
+          event.preventDefault();
+          openCert(card);
+        });
+      });
+      document.getElementById("certModalClose").addEventListener("click", () => certModal.close());
+      certPrev.addEventListener("click", () => stepCert(-1));
+      certNext.addEventListener("click", () => stepCert(1));
+      certModal.addEventListener("click", (event) => { if (event.target === certModal) certModal.close(); });
+      certModal.addEventListener("close", () => document.body.classList.remove("modal-open"));
+      document.addEventListener("keydown", (event) => {
+        if (!certModal.open) return;
+        if (event.key === "ArrowLeft") stepCert(-1);
+        if (event.key === "ArrowRight") stepCert(1);
+      });
+    }
+
     // Mobile menu
     const burger = document.getElementById("hamburger");
     const mobileMenu = document.getElementById("mobileMenu");
     function setMenu(open) {
       mobileMenu.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open && window.innerWidth <= 1040);
       burger.setAttribute("aria-expanded", String(open));
       burger.textContent = open ? "✕" : "☰";
     }
