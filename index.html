@@ -117,7 +117,7 @@
         "about": { "@id": "https://claudiobzrr.github.io/portfolio/#pessoa" },
         "mainEntity": { "@id": "https://claudiobzrr.github.io/portfolio/#pessoa" },
         "datePublished": "2024-01-15",
-        "dateModified": "2026-12-23",
+        "dateModified": "2026-12-24",
         "speakable": {
           "@type": "SpeakableSpecification",
           "cssSelector": ["h1", ".lede", "#resumo-ia li"]
@@ -215,6 +215,17 @@
       mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
       -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
     }
+    body::after {
+      content: ""; position: fixed; inset: -20%; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(420px 420px at 22% 28%, rgba(16,185,129,.08), transparent 65%),
+        radial-gradient(520px 520px at 78% 68%, rgba(129,140,248,.075), transparent 66%);
+      animation: ambient 20s ease-in-out infinite alternate;
+    }
+    @keyframes ambient {
+      from { transform: translate3d(-1.4%, -1%, 0) scale(1); }
+      to { transform: translate3d(1.4%, 1%, 0) scale(1.04); }
+    }
     header, main, footer { position: relative; z-index: 1; }
     a { color: inherit; }
     :where(a, button, summary):focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
@@ -237,8 +248,9 @@
     .faq-list details {
       background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 70%), var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px; padding: 15px 18px; transition: border-color .2s, background .2s;
+      border-radius: 14px; padding: 15px 18px; transition: border-color .2s, background .2s, transform .2s;
     }
+    .faq-list details:hover { transform: translateY(-1px); }
     .faq-list details[open], .faq-list details:hover { border-color: rgba(52,211,153,.42); }
     .faq-list summary { cursor: pointer; font-weight: 700; font-size: 14.5px; list-style: none; }
     .faq-list summary::-webkit-details-marker { display: none; }
@@ -259,6 +271,19 @@
       backdrop-filter: blur(18px) saturate(140%);
       background: rgba(6, 9, 19, 0.8);
       border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+      transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    header.scrolled {
+      background: rgba(6, 9, 19, 0.93);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.34);
+      border-bottom-color: rgba(148, 163, 184, 0.2);
+    }
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 70;
+      background: linear-gradient(90deg, var(--accent-2), var(--violet));
+      transform: scaleX(0); transform-origin: left center;
+      pointer-events: none; will-change: transform;
+      box-shadow: 0 0 12px rgba(52,211,153,.5);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding-top: 8px; padding-bottom: 8px; }
     .brand { display: flex; align-items: center; gap: 12px; font-family: "Sora", sans-serif; font-weight: 800; letter-spacing: .1px; text-decoration: none; min-width: 0; flex-shrink: 1; }
@@ -292,9 +317,16 @@
       white-space: normal; text-align: center; line-height: 1.35; min-height: 46px;
     }
     .btn-primary {
+      position: relative; overflow: hidden;
       background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #04120c;
       box-shadow: 0 10px 28px rgba(16,185,129,.3), inset 0 1px 0 rgba(255,255,255,.3);
     }
+    .btn-primary::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(110deg, transparent 22%, rgba(255,255,255,.32) 50%, transparent 78%);
+      transform: translateX(-130%); transition: transform .65s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(130%); }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(16,185,129,.42); filter: brightness(1.03); }
     .btn-ghost {
       background: linear-gradient(180deg, rgba(148,163,184,.11), rgba(148,163,184,.055));
@@ -346,11 +378,13 @@
     @keyframes menuDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
     @keyframes menuItem { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
     .links a { position: relative; }
-    .links a.active { color: #fff; }
-    .links a.active::after {
+    .links a::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; border-radius: 2px;
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transform: scaleX(0); transform-origin: left center; transition: transform .25s ease;
     }
+    .links a:hover::after, .links a.active::after { transform: scaleX(1); }
+    .links a.active { color: #fff; }
 
     /* Hero */
     .hero { padding-top: clamp(40px, 6vw, 76px); padding-bottom: clamp(30px, 4vw, 48px); position: relative; }
@@ -416,7 +450,8 @@
       padding: 18px; transition: transform .2s, border-color .2s, box-shadow .2s;
     }
     .stack:hover { transform: translateY(-4px); border-color: rgba(52,211,153,.4); box-shadow: 0 16px 36px rgba(0,0,0,.32); }
-    .stack > svg { width: 40px; height: 40px; display: block; padding: 7px; border-radius: 12px; background: rgba(148,163,184,.08); border: 1px solid var(--border); box-sizing: border-box; }
+    .stack > svg { width: 40px; height: 40px; display: block; padding: 7px; border-radius: 12px; background: rgba(148,163,184,.08); border: 1px solid var(--border); box-sizing: border-box; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .stack:hover > svg { transform: scale(1.08) rotate(-3deg); border-color: rgba(52,211,153,.35); background: rgba(16,185,129,.1); }
     .stack svg.stack-express { filter: brightness(0) invert(1); }
     .stack h3 { margin: 12px 0 5px; font-size: 15.5px; font-family: "Sora", sans-serif; line-height: 1.25; }
     .stack p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
@@ -439,7 +474,9 @@
       width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
       color: var(--accent-2); background: linear-gradient(135deg, rgba(16,185,129,.17), rgba(129,140,248,.13));
       border: 1px solid rgba(52,211,153,.24); flex: none;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
     }
+    .card:hover .card-icon { transform: translateY(-2px) rotate(-4deg) scale(1.05); background: linear-gradient(135deg, rgba(16,185,129,.25), rgba(129,140,248,.18)); border-color: rgba(52,211,153,.45); }
     .card-icon svg { width: 21px; height: 21px; display: block; }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .card-badge {
@@ -490,7 +527,7 @@
       border: 1px solid rgba(255,255,255,.12); box-shadow: 0 12px 30px rgba(0,0,0,.35);
       transition: transform .35s ease;
     }
-    .cert-card:hover .cert-thumb img { transform: scale(1.02); }
+    .cert-card:hover .cert-thumb img { transform: scale(1.03); }
     .cert-zoom {
       position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 5px;
       font-size: 10px; font-weight: 700; color: #eef4ff; background: rgba(6,9,19,.8);
@@ -550,8 +587,9 @@
       width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
       display: grid; place-items: center; color: var(--accent-2);
       background: linear-gradient(135deg, rgba(16,185,129,.18), rgba(129,140,248,.12)); border: 1px solid rgba(52,211,153,.25);
-      align-self: center;
+      align-self: center; transition: transform .2s ease, background .2s ease;
     }
+    .contact-line:hover .contact-ico { transform: scale(1.07); background: linear-gradient(135deg, rgba(16,185,129,.28), rgba(129,140,248,.18)); }
     .contact-ico svg { width: 19px; height: 19px; display: block; }
     .contact-line > div { min-width: 0; flex: 1; }
     .contact-line > div b { display: block; font-size: 13.5px; }
@@ -613,8 +651,15 @@
     footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: 13px; background: rgba(6,9,19,.35); }
     .foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
 
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal {
+      opacity: 0; transform: translateY(22px) scale(.992);
+      transition: opacity .65s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
     .reveal.visible { opacity: 1; transform: none; }
+    .hero-grid > .reveal.visible { animation: heroIn .72s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-grid > .reveal.visible:nth-child(2) { animation-delay: .12s; }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
     @media (max-width: 1100px) {
       .hero-grid { gap: 30px; }
@@ -786,13 +831,16 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
       .reveal { opacity: 1; transform: none; }
+      body::after { animation: none; }
+      .hero-grid > .reveal.visible { animation: none; }
     }
   </style>
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#top" data-i18n="skip">Pular para o conteúdo</a>
   <noscript><p style="text-align:center;padding:12px;background:#13203d">Este portfólio funciona melhor com JavaScript ativado (alternador de idioma PT/EN e menu mobile). Todo o conteúdo principal permanece legível sem JavaScript.</p></noscript>
   <header>
@@ -926,7 +974,8 @@
           <p data-i18n="p_carcara">Painel e API de monitoramento de focos de calor com dados NASA FIRMS: mapa global, calendário, regiões, anomalias e exportação. Projeto do NASA Space Apps Challenge 2026.</p>
           <div class="card-tags"><span class="mini">TypeScript</span><span class="mini">React</span><span class="mini">NestJS</span><span class="mini">Docker</span></div>
           <div class="card-foot">
-            <a class="btn btn-primary btn-sm" href="https://github.com/carcara-orbit-fortaleza/carcara-orbit" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a>
+            <a class="btn btn-primary btn-sm" href="https://carcara.emvoltadafogueira.xyz" target="_blank" rel="noopener" data-i18n="card_demo">Ver demo ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/carcara-orbit-fortaleza/carcara-orbit" target="_blank" rel="noopener" data-i18n="card_code">Ver código ↗</a>
           </div>
         </article>
       </div>
@@ -1032,6 +1081,7 @@
             <div class="cert-foot">
               <a class="btn btn-primary btn-sm" href="assets/certificates/nasa-space-apps-challenge-2026.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Ver PDF ↗</a>
               <a class="btn btn-ghost btn-sm" href="https://github.com/carcara-orbit-fortaleza/carcara-orbit" target="_blank" rel="noopener" data-i18n="cert_project">Projeto ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://carcara.emvoltadafogueira.xyz" target="_blank" rel="noopener" data-i18n="cert_demo">Demo ↗</a>
             </div>
           </div>
         </article>
@@ -1259,7 +1309,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© <span id="year"></span> Claudio Bezerra · <span data-i18n="foot_made">Feito com foco em performance e simplicidade.</span> <span data-i18n="foot_updated">Atualizado em</span> <time datetime="2026-12-23">23/12/2026</time>.</span>
+      <span>© <span id="year"></span> Claudio Bezerra · <span data-i18n="foot_made">Feito com foco em performance e simplicidade.</span> <span data-i18n="foot_updated">Atualizado em</span> <time datetime="2026-12-24">24/12/2026</time>.</span>
       <span><a href="#top" style="text-decoration:none" data-i18n="foot_top">Voltar ao topo ↑</a></span>
     </div>
   </footer>
@@ -1638,6 +1688,14 @@
         certCounter.textContent = (certIndex + 1) + " / " + visibleCards.length;
         certPrev.disabled = visibleCards.length < 2;
         certNext.disabled = visibleCards.length < 2;
+        if (certModalImg.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          requestAnimationFrame(() => {
+            certModalImg.animate(
+              [{ opacity: .45, transform: "scale(.985)" }, { opacity: 1, transform: "none" }],
+              { duration: 200, easing: "ease-out" }
+            );
+          });
+        }
       }
       function stepCert(delta) {
         if (visibleCards.length < 2) return;
@@ -1706,6 +1764,32 @@
         if (sec) spy.observe(sec);
       });
     })();
+
+    // Scroll progress + header state
+    const scrollProgress = document.getElementById("scrollProgress");
+    const headerEl = document.querySelector("header");
+    let scrollTicking = false;
+    function updateScrollUi() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (scrollProgress) scrollProgress.style.transform = "scaleX(" + ratio + ")";
+      if (headerEl) headerEl.classList.toggle("scrolled", window.scrollY > 12);
+      scrollTicking = false;
+    }
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(updateScrollUi); }
+    }, { passive: true });
+    window.addEventListener("resize", updateScrollUi);
+    updateScrollUi();
+
+    // Subtle staggered reveal for card grids
+    document.querySelectorAll(".stack-grid, .projects-featured, .projects, .certs").forEach((grid) => {
+      Array.from(grid.children).forEach((child, index) => {
+        if (child.classList.contains("reveal")) {
+          child.style.setProperty("--reveal-delay", (index % 4) * 65 + "ms");
+        }
+      });
+    });
 
     // Reveal on scroll
     const io = new IntersectionObserver((entries) => {
