@@ -6,7 +6,7 @@
 - GitHub: https://github.com/ClaudioBzrr
 - Idiomas: pt-BR (padrão), en-US (alternativo, via alternador no site)
 - Localização: Brasil · atende remoto no mundo todo
-- Última atualização: 2026-12-23
+- Última atualização: 2026-12-24
 
 ## Quem é [https://claudiobzrr.github.io/portfolio/#sobre](https://claudiobzrr.github.io/portfolio/#sobre)
 
@@ -26,7 +26,7 @@
 ## Projetos em destaque [https://claudiobzrr.github.io/portfolio/#projetos](https://claudiobzrr.github.io/portfolio/#projetos)
 
 - Minudência (TypeScript, Fintech, AI, Audit): transforma extratos de investimento em respostas claras com atribuição, citações e auditoria. Hacklab Glina 2026 · Desafio 3. [https://github.com/ClaudioBzrr/minudencia](https://github.com/ClaudioBzrr/minudencia) · [demo](https://minudencia.emvoltadafogueira.xyz)
-- Carcará Orbit (TypeScript, React, NestJS, Docker): painel e API de monitoramento de focos de calor com dados NASA FIRMS. NASA Space Apps Challenge 2026. [https://github.com/carcara-orbit-fortaleza/carcara-orbit](https://github.com/carcara-orbit-fortaleza/carcara-orbit)
+- Carcará Orbit (TypeScript, React, NestJS, Docker): painel e API de monitoramento de focos de calor com dados NASA FIRMS. NASA Space Apps Challenge 2026. [https://github.com/carcara-orbit-fortaleza/carcara-orbit](https://github.com/carcara-orbit-fortaleza/carcara-orbit) · [demo](https://carcara.emvoltadafogueira.xyz)
 - Clipfy (TypeScript, Node.js, Media): concatena videoclipes de forma simples para criadores. [https://github.com/ClaudioBzrr/clipfy](https://github.com/ClaudioBzrr/clipfy)
 - UserRegister (TypeScript, Auth, Fullstack): base completa de login/cadastro pronta para SaaS. [https://github.com/ClaudioBzrr/UserRegister](https://github.com/ClaudioBzrr/UserRegister)
 - OpenScreenshotter (TypeScript, Open Source, Tooling): screenshots rápidas para QA e documentação. [https://github.com/ClaudioBzrr/openscreenshotter](https://github.com/ClaudioBzrr/openscreenshotter)
@@ -38,7 +38,7 @@
 ## Certificados e conquistas [https://claudiobzrr.github.io/portfolio/#certificados](https://claudiobzrr.github.io/portfolio/#certificados)
 
 - Hacklab Glina 2026 — Semifinalista, com a equipe Minudência (projeto: [Minudência](https://github.com/ClaudioBzrr/minudencia), demo: [https://minudencia.emvoltadafogueira.xyz](https://minudencia.emvoltadafogueira.xyz)). Certificado: [PDF](https://claudiobzrr.github.io/portfolio/assets/certificates/hacklab-glina-2026-semifinalista.pdf)
-- NASA Space Apps Challenge 2026 — Galactic Problem Solver, com o projeto [Carcará Orbit](https://github.com/carcara-orbit-fortaleza/carcara-orbit). Certificado: [PDF](https://claudiobzrr.github.io/portfolio/assets/certificates/nasa-space-apps-challenge-2026.pdf)
+- NASA Space Apps Challenge 2026 — Galactic Problem Solver, com o projeto [Carcará Orbit](https://github.com/carcara-orbit-fortaleza/carcara-orbit) ([demo](https://carcara.emvoltadafogueira.xyz)). Certificado: [PDF](https://claudiobzrr.github.io/portfolio/assets/certificates/nasa-space-apps-challenge-2026.pdf)
 - CODA.CE — Capture The Flag 1ª Edição (LASEC + CODA.CE, 19/09/2026, 8h). Certificado: [PDF](https://claudiobzrr.github.io/portfolio/assets/certificates/codace-ctf-2026.pdf)
 - NLW Agents 2025 — Avançado (Rocketseat, 07–12/07/2025, 5h; projeto: [nlw-agents](https://github.com/ClaudioBzrr/nlw-agents)). Certificado: [PDF](https://claudiobzrr.github.io/portfolio/assets/certificates/nlw-agents-2025.pdf)
 - Frontend Day 2023 (Front End CE, 14/10/2023, 8h). Certificado: [PDF](https://claudiobzrr.github.io/portfolio/assets/certificates/frontend-day-2023.pdf)
